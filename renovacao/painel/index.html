@@ -51,6 +51,13 @@
   .rv-mes:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
   .rv-msg summary { cursor: pointer; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); white-space: nowrap; }
   .rv-msg[open] summary { margin-bottom: 6px; }
+  .rv-toque { display: flex; flex-direction: column; gap: 4px; padding: 8px 0; border-top: 1px solid var(--color-border-line); }
+  .rv-toque:first-of-type { border-top: 0; }
+  .rv-quando { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); }
+  .rv-toque .rv-copy { align-self: flex-start; margin-top: 2px; }
+  .rv-guia { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--cds-gap-md); margin: 0; padding: 0; list-style: none; }
+  .rv-guia li { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); line-height: 1.5; min-width: 0; }
+  .rv-guia strong { display: block; margin-bottom: 4px; }
   .rv-copy { margin-top: 6px; font: inherit; font-size: var(--cds-font-size-caption); padding: 3px 10px; border-radius: var(--cds-radius); border: 1px solid var(--color-border-line); background: var(--color-panel); color: var(--color-fg); cursor: pointer; }
   .rv-copy:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
   .rv-novo { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: flex; flex-direction: column; gap: 6px; min-width: 0; }
@@ -79,6 +86,30 @@
     <div class="rv-counts" data-draw="contagem-perfil" data-source="projecao_perfil"></div>
   </section>
 
+  <section class="rv-section" id="como-falar">
+    <h2>Como falar com o aluno</h2>
+    <p class="rv-muted">Falar do aluno, não do plano. Cada mensagem usa um detalhe real, oferece algo antes de pedir e faz uma pergunta só.</p>
+    <ul class="rv-guia">
+      <li><strong>Seja específico</strong>“Vi você no Burn das 19h30” mostra atenção de verdade. “Vi que você treina com a gente” não mostra nada.</li>
+      <li><strong>Dê antes de pedir</strong>Ajuste de treino, reavaliação, convite para uma aula. A conversa de renovação vem depois, nunca antes.</li>
+      <li><strong>Uma pergunta por mensagem</strong>No máximo três linhas e uma pergunta fácil de responder, como “qual dia fica melhor?”.</li>
+      <li><strong>Técnica fala de treino, comercial fala de continuidade</strong>O preço só aparece quando o aluno pergunta, sempre o da tabela e sem promessa fora do contrato.</li>
+      <li><strong>Sequência, não disparo</strong>Cada toque traz algo novo. Nunca reenviar a mesma mensagem nem a apresentação padrão.</li>
+      <li><strong>Registre a resposta</strong>Motivo, objeção e próximo passo vão para a ficha do aluno no OctaGym. É isso que melhora a previsão.</li>
+    </ul>
+    <details class="rv-notes">
+      <summary>Respostas para as objeções mais comuns</summary>
+      <ul class="rv-guia" style="margin-top: var(--cds-gap-sm)">
+        <li><strong>“Tá caro / vou ver o preço”</strong>Entendo. Posso te mostrar quanto fica por treino com a sua frequência? Às vezes a conta muda bastante. E te passo a condição da tabela, sem pegadinha.</li>
+        <li><strong>“Estou sem tempo”</strong>Faz sentido, a rotina aperta mesmo. Que tal um treino de 35 a 40 minutos, só o essencial? Dá pra manter o ritmo sem perder o que você já conquistou.</li>
+        <li><strong>“Vou pensar”</strong>Claro! Pra te ajudar a pensar: o que pesa mais pra você hoje, horário, valor ou o treino em si? Assim eu te mando só o que interessa.</li>
+        <li><strong>“Vou me mudar / mudei de bairro”</strong>Poxa, vamos sentir sua falta! Se ainda passar pela região no trabalho, posso ver um horário que encaixe. E se não der, fica a porta aberta pra quando voltar.</li>
+        <li><strong>“Problema de saúde / lesão”</strong>Primeiro sua saúde. Quando tiver liberação médica, o professor monta um treino adaptado. Quer que eu deixe isso combinado com ele?</li>
+        <li><strong>“Vou treinar pelo Wellhub / TotalPass”</strong>Tranquilo, você continua sendo bem-vindo(a) aqui. Só te conto o que muda no plano: professor responsável, aulas com reserva e avaliação. Quer comparar rapidinho?</li>
+      </ul>
+    </details>
+  </section>
+
   <section class="rv-section" id="tecnica">
     <h2>Coordenação Técnica · Luisa</h2>
     <p class="rv-muted">Alunos sumidos, esfriando ou novos com pouca frequência. O professor recupera o aluno antes de qualquer conversa sobre preço.</p>
@@ -96,7 +127,7 @@
       <table class="rv-table" data-source="projecao" data-row-key="aluno,vencimento">
         <thead><tr>
           <th data-field="aluno">Aluno</th><th data-field="vencimento">Vence</th><th data-field="perfil">Perfil</th><th data-field="professor">Professor</th>
-          <th data-field="dias_sem_vir">Dias sem vir</th><th data-field="chance_renovar">Chance</th><th data-field="acao">Ação</th><th data-field="mensagem_sugerida">Mensagem</th>
+          <th data-field="dias_sem_vir">Dias sem vir</th><th data-field="chance_renovar">Chance</th><th data-field="acao">Ação</th><th data-field="toque1">Mensagens (3 toques)</th>
         </tr></thead>
         <tbody data-draw="tabela-tecnica"></tbody>
       </table>
@@ -120,7 +151,7 @@
       <table class="rv-table" data-source="projecao" data-row-key="aluno,vencimento">
         <thead><tr>
           <th data-field="aluno">Aluno</th><th data-field="vencimento">Vence</th><th data-field="perfil">Perfil</th><th data-field="consultor">Consultor</th>
-          <th data-field="chance_renovar">Chance</th><th data-field="acao">Ação</th><th data-field="mensagem_sugerida">Mensagem</th>
+          <th data-field="chance_renovar">Chance</th><th data-field="acao">Ação</th><th data-field="toque1">Mensagens (3 toques)</th>
         </tr></thead>
         <tbody data-draw="tabela-comercial"></tbody>
       </table>
@@ -581,18 +612,25 @@
         else if (c === 'perfil') { const td = cel(''); const p = document.createElement('span'); p.className = 'rv-pill'; p.dataset.level = NIVEL_PERFIL[r.perfil] || 'Baixo'; p.textContent = r.perfil; td.append(p); }
         else if (c === 'chance_renovar') { const td = cel('', 'n'); const p = document.createElement('span'); p.className = 'rv-pill'; p.dataset.level = NIVEL_CHANCE[r.faixa_chance]; p.textContent = r.chance_renovar + '%'; td.append(p); }
         else if (c === 'dias_sem_vir') cel(r.dias_sem_vir == null ? 'Nunca veio' : String(r.dias_sem_vir), 'n');
-        else if (c === 'mensagem_sugerida') {
+        else if (c === 'sequencia') {
           const td = cel('', 'wide');
           const det = document.createElement('details'); det.className = 'rv-msg';
-          const sum = document.createElement('summary'); sum.textContent = 'Ver mensagem';
-          const txt = document.createElement('div'); txt.textContent = r.mensagem_sugerida;
-          const b = document.createElement('button'); b.type = 'button'; b.className = 'rv-copy'; b.textContent = 'Copiar mensagem';
-          b.addEventListener('click', () => {
-            const ok = () => { b.textContent = 'Copiada'; setTimeout(() => { b.textContent = 'Copiar mensagem'; }, 1600); };
-            const sel = () => { const rg = document.createRange(); rg.selectNodeContents(txt); const ss = window.getSelection(); ss.removeAllRanges(); ss.addRange(rg); };
-            try { navigator.clipboard.writeText(r.mensagem_sugerida).then(ok, sel); } catch (e) { sel(); }
+          const sum = document.createElement('summary'); sum.textContent = 'Ver sequência';
+          det.append(sum);
+          [1, 2, 3].forEach((i) => {
+            const texto = r['toque' + i]; if (!texto) return;
+            const bloco = document.createElement('div'); bloco.className = 'rv-toque';
+            const q = document.createElement('span'); q.className = 'rv-quando'; q.textContent = `${i}º toque · ${r['toque' + i + '_quando']}`;
+            const txt = document.createElement('div'); txt.textContent = texto;
+            const b = document.createElement('button'); b.type = 'button'; b.className = 'rv-copy'; b.textContent = 'Copiar';
+            b.addEventListener('click', () => {
+              const ok = () => { b.textContent = 'Copiada'; setTimeout(() => { b.textContent = 'Copiar'; }, 1600); };
+              const sel = () => { const rg = document.createRange(); rg.selectNodeContents(txt); const ss = window.getSelection(); ss.removeAllRanges(); ss.addRange(rg); };
+              try { navigator.clipboard.writeText(texto).then(ok, sel); } catch (e) { sel(); }
+            });
+            bloco.append(q, txt, b); det.append(bloco);
           });
-          det.append(sum, txt, b); td.append(det);
+          td.append(det);
         } else cel(r[c] == null ? '—' : String(r[c]), c === 'acao' ? 'wide' : '');
       }
       tb.append(tr);
@@ -602,8 +640,8 @@
   dash.draw('meses-com', chipsMes('Maria Luiza', 'com', 'tabela-comercial', 'resumo-com'));
   dash.draw('resumo-tec', resumoMes('Luisa', 'tec'));
   dash.draw('resumo-com', resumoMes('Maria Luiza', 'com'));
-  dash.draw('tabela-tecnica', tabelaDono('Luisa', 'tec', ['aluno', 'vencimento', 'perfil', 'professor', 'dias_sem_vir', 'chance_renovar', 'acao', 'mensagem_sugerida']));
-  dash.draw('tabela-comercial', tabelaDono('Maria Luiza', 'com', ['aluno', 'vencimento', 'perfil', 'consultor', 'chance_renovar', 'acao', 'mensagem_sugerida']));
+  dash.draw('tabela-tecnica', tabelaDono('Luisa', 'tec', ['aluno', 'vencimento', 'perfil', 'professor', 'dias_sem_vir', 'chance_renovar', 'acao', 'sequencia']));
+  dash.draw('tabela-comercial', tabelaDono('Maria Luiza', 'com', ['aluno', 'vencimento', 'perfil', 'consultor', 'chance_renovar', 'acao', 'sequencia']));
 
   dash.draw('novos-blocos', (el) => {
     const s = dash.data('novos');

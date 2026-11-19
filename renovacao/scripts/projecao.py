@@ -40,23 +40,19 @@ for mid, m in vencer.items():
         chave_fam[(c["address_zip_code"], sobrenome)].append(mid)
 familia = {mid for v in chave_fam.values() if len(v) > 1 for mid in v}
 
-MSG = {
- "Sumido": ("Oi, {nome}! Aqui é {prof}, do treino da Fit One. Senti sua falta nas últimas semanas. "
-            "Aconteceu alguma coisa com a rotina? Se quiser, monto um treino mais curto que caiba no seu horário. "
-            "Qual dia desta semana fica melhor pra você passar aqui?"),
- "Esfriando": ("Oi, {nome}! {prof} aqui da Fit One. Vi que você diminuiu o ritmo nas últimas semanas. "
-               "Quer que eu ajuste seu treino ou te indique uma aula coletiva no seu horário? Me fala o que está pegando que a gente resolve junto."),
- "Novo em risco": ("Oi, {nome}! {prof} da Fit One aqui. Os primeiros meses são os mais importantes pra criar o hábito. "
-                   "Bora marcar 20 minutos pra revisar seu treino e montar sua semana ideal? Qual horário você costuma vir?"),
- "Família": ("Oi, {nome}! Aqui é {cons}, da Fit One. Os planos de vocês vencem perto um do outro. "
-             "Que tal resolvermos a renovação de todos de uma vez, numa passada só? Qual dia e horário ficam bons?"),
- "Sênior 60+": ("Olá, {nome}! Aqui é {cons}, da Fit One. É muito bom ver você treinando com a gente com tanta constância. "
-                "Seu plano vence dia {venc}. Posso deixar sua renovação pronta para você não ter nenhuma pausa? Te explico as opções quando preferir, por aqui ou na recepção."),
- "Fiel": ("Oi, {nome}! Aqui é {cons}, da Fit One. Você está mandando bem, com uma frequência ótima 💪 "
-          "Seu plano vence dia {venc}. Quer que eu já deixe sua renovação pronta, pra não ter pausa nos treinos? Te mando as opções hoje?"),
- "Kids": ("Olá! Aqui é {cons}, da Fit One. O plano de {nome} vence dia {venc}. "
-          "Posso pedir ao professor da turma um retorno rápido da evolução e já deixar a renovação encaminhada? Qual o melhor horário pra conversarmos?"),
-}
+import csv, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from mensagens import sequencia, OBJECOES
+AULAS = {}
+_arq_aulas = BASE / "privado" / "aulas.csv"
+if _arq_aulas.exists():
+    AULAS = {r["member_id"]: r for r in csv.DictReader(open(_arq_aulas, encoding="utf-8"))}
+
+def periodo(ts):
+    if not ts:
+        return None
+    h = (int(ts[11:13]) - 3) % 24  # horario de Brasilia
+    return "manhã" if h < 12 else ("tarde" if h < 18 else "noite")
 
 def primeiro_nome(nome):
     p = [x for x in (nome or "").replace(".", " ").split() if x]
@@ -151,10 +147,14 @@ for mid, m in vencer.items():
         fase = "Cuidar (mais de 60 dias)"
 
     nome = primeiro_nome(c.get("full_name"))
-    msg = MSG[perfil].format(nome=nome.split(" ")[0], prof=professor or "o professor", cons=consultor if consultor != "Sem consultor" else "a equipe",
-                             venc=fim.strftime("%d/%m"))
+    au = AULAS.get(mid, {})
+    seq = sequencia(perfil, {
+        "nome": nome.split(" ")[0], "prof": professor, "cons": consultor.split(" ")[0] if consultor != "Sem consultor" else None,
+        "aula": au.get("aula"), "horario": au.get("horario"), "periodo": periodo(m.get("last_checkin_at")),
+        "anos_casa": casa, "venc": fim.strftime("%d/%m"), "dias_venc": (fim - HOJE).days,
+    })
     rows.append({
-        "aluno": nome, "plano": plano, "vencimento": fim.isoformat(), "mes_vencimento": fim.strftime("%Y-%m"),
+        "_id": mid, "aluno": nome, "plano": plano, "vencimento": fim.isoformat(), "mes_vencimento": fim.strftime("%Y-%m"),
         "dias_para_vencer": dias_venc, "fase": fase,
         "chance_renovar": round(p * 100), "faixa_chance": "Alta" if p >= 0.65 else ("Média" if p >= 0.35 else "Baixa"),
         "perfil": perfil, "dono": dono, "consultor": consultor, "professor": professor or "Sem professor definido",
@@ -162,15 +162,24 @@ for mid, m in vencer.items():
         "tempo_de_casa_anos": round(casa, 1) if casa is not None else None,
         "familia_na_academia": "Sim" if fam else "Não",
         "mensalidade": round((e.get("price_cents") or 0) / 100, 2),
-        "acao": acao, "mensagem_sugerida": msg,
+        "acao": acao, "aula_favorita": au.get("aula"),
+        "toque1_quando": seq[0]["quando"], "toque1": seq[0]["texto"],
+        "toque2_quando": seq[1]["quando"], "toque2": seq[1]["texto"],
+        "toque3_quando": seq[2]["quando"], "toque3": seq[2]["texto"],
     })
 
 ordem = {"Fechar (até 15 dias)": 0, "Preparar (16 a 60 dias)": 1, "Cuidar (mais de 60 dias)": 2}
 rows.sort(key=lambda x: (ordem[x["fase"]], x["chance_renovar"], x["vencimento"]))
 codigo = pathlib.Path(__file__).read_text(encoding="utf-8")
+codigo_msg = (pathlib.Path(__file__).resolve().parent / "mensagens.py").read_text(encoding="utf-8")
 meta = [{"label": "projecao.py", "value": codigo, "type": "code", "lang": "python"},
+        {"label": "mensagens.py", "value": codigo_msg, "type": "code", "lang": "python"},
         {"label": "Calculado em", "value": HOJE.isoformat()},
         {"label": "Fonte", "value": "OctaGym: alunos com contrato vencendo até 31/03/2027, responsáveis e sinais de risco"}]
 (BASE / "saida").mkdir(exist_ok=True)
+json.dump([{"id": r["_id"], "aluno": r["aluno"], "vencimento": r["vencimento"], "perfil": r["perfil"], "dias": r["dias_para_vencer"], "dias_sem_vir": r["dias_sem_vir"]} for r in rows],
+          open(BASE / "privado/projecao_ids.json", "w", encoding="utf-8"), ensure_ascii=False)
+for r in rows:
+    r.pop("_id")
 json.dump({"rows": rows, "meta": meta}, open(BASE / "saida/projecao.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(len(rows))
