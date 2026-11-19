@@ -31,13 +31,24 @@ def comportamento(m):
     ds = (CORTE_CATRACA - dt.date.fromisoformat(u[:10])).days
     return "Ativo (veio na última semana)" if ds <= 7 else ("Esfriando (8 a 14 dias sem vir)" if ds <= 14 else "Sumiu (mais de 14 dias sem vir)")
 
+def duracao(m):
+    # pela data de inicio e fim do contrato: o nome do plano nem sempre diz a duracao (ENJOY 4.0 sem sufixo tambem e de 18 meses)
+    am = m.get("active_membership") or {}
+    ini, fim = am.get("start_date"), m.get("active_end_date") or am.get("end_date")
+    if "DIÁRIA" in (m.get("active_plan_name") or "").upper() or "CORTESIA" in (m.get("active_plan_name") or "").upper():
+        return "Diária ou cortesia"
+    if not ini or not fim:
+        return "Não informado"
+    meses = round((dt.date.fromisoformat(fim) - dt.date.fromisoformat(ini)).days / 30.44)
+    return "18 meses" if meses >= 17 else ("12 meses" if meses >= 11 else "Até 3 meses")
+
 bairros_perto = {"CRUZEIRO NOVO", "CRUZEIRO VELHO", "ÁREA OCTOGONAL", "SETOR SUDOESTE"}
 dims = {
     "Faixa de idade": Counter(faixa_idade(m["client"]["birth_date"]) for m in N if m["client"].get("birth_date")),
     "Sexo": Counter({"female": "Mulheres", "male": "Homens"}.get(m["client"].get("gender"), "Não informado") for m in N),
     "Bairro": Counter((m["client"].get("address_neighborhood") or "Não informado").title() if (m["client"].get("address_neighborhood") or "").upper() in bairros_perto else "Outros bairros" for m in N),
     "Tipo de plano": Counter(tipo_plano(m.get("active_plan_name")) for m in N),
-    "Duração do plano": Counter("18 meses" if "18" in (m.get("active_plan_name") or "") else ("Mensal" if "MENSAL" in (m.get("active_plan_name") or "").upper() else "12 meses ou padrão") for m in N),
+    "Duração do contrato": Counter(duracao(m) for m in N),
     "Primeiras semanas": Counter(comportamento(m) for m in N),
     "Mês de entrada": Counter(m["joined_at"][:7] for m in N),
 }
