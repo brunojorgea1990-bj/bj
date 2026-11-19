@@ -45,16 +45,78 @@
   .rv-pill[data-level="Alto"], .rv-pill[data-level="Não voltou"] { color: var(--color-bad); }
   .rv-pill[data-level="Médio"], .rv-pill[data-level="Rematrícula"], .rv-pill[data-level="Kids"], .rv-pill[data-level="Em aberto"] { color: var(--color-warn); }
   .rv-pill[data-level="Baixo"], .rv-pill[data-level="Renovou no prazo"] { color: var(--color-ok); }
+  .rv-copy { margin-top: 6px; font: inherit; font-size: var(--cds-font-size-caption); padding: 3px 10px; border-radius: var(--cds-radius); border: 1px solid var(--color-border-line); background: var(--color-panel); color: var(--color-fg); cursor: pointer; }
+  .rv-copy:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+  .rv-novo { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .rv-barra { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(40px, 1fr) auto; gap: 8px; align-items: center; font-size: var(--cds-font-size-caption); }
+  .rv-barra > span:first-child { overflow-wrap: anywhere; }
+  .rv-trilho { height: 8px; background: var(--color-border-line); border-radius: 4px; overflow: hidden; }
+  .rv-trilho i { display: block; height: 100%; background: var(--color-fg-muted); }
+  .rv-v { font-variant-numeric: tabular-nums; color: var(--color-fg-muted); white-space: nowrap; }
   .rv-notes summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
   .rv-notes ul { margin: var(--cds-gap-sm) 0 0; padding-left: 1.2em; line-height: 1.55; max-width: 75ch; }
 </style>
 
 <div class="rv">
   <header class="rv-head" id="topo">
-    <h1 class="rv-title">Por que o aluno da Fit One renova</h1>
+    <h1 class="rv-title">Renovação Fit One</h1>
     <p class="rv-lede">Dos <span class="rv-num" data-draw="lede-total" data-source="resumo" data-field="decididos" data-row="0">—</span> contratos que venceram de 1 a 18 de novembro, <span class="rv-num" data-draw="lede-renovou" data-source="resumo" data-field="renovou" data-row="0">—</span> renovaram no prazo. Nenhum dos <span class="rv-num" data-draw="lede-zero" data-source="por_frequencia" data-field="contratos" data-where="faixa=Sem registro na catraca">—</span> alunos sem registro na catraca voltou. Entre quem vinha 1,5 vez por semana ou mais, <span class="rv-num" data-draw="lede-freq" data-source="frequentes" data-field="voltou_pct" data-row="0">—</span> voltaram.</p>
     <p class="rv-sub">Piloto com os contratos de prazo fixo que venceram em novembro de 2026. Renovou = novo contrato até a data de vencimento. Rematrícula = voltou depois do vencimento.</p>
   </header>
+
+  <section class="rv-section" id="projecao">
+    <h2>Projeção dos próximos 4 meses</h2>
+    <p>Vencem <span class="rv-num" data-draw="p-total" data-source="projecao_total" data-field="contratos" data-row="0">—</span> contratos até março. Pela frequência de hoje, a projeção é de <span class="rv-num" data-draw="p-esperadas" data-source="projecao_total" data-field="renovacoes_esperadas" data-row="0">—</span> renovações. Os <span class="rv-num" data-draw="p-baixa" data-source="projecao_total" data-field="chance_baixa" data-row="0">—</span> alunos com chance baixa são onde a ação muda o resultado.</p>
+    <p class="rv-muted">A chance de cada aluno é recalculada toda segunda-feira com a frequência da semana. Barras: renovações esperadas e contratos em risco por mês de vencimento.</p>
+    <div class="rv-legend" aria-hidden="true"><span><i class="rv-sw-ok"></i>Renovações esperadas</span><span><i class="rv-sw-bad"></i>Em risco</span></div>
+    <div class="rv-chart" data-draw="graf-projecao" data-source="projecao_mes"></div>
+    <div class="rv-counts" data-draw="contagem-perfil" data-source="projecao_perfil"></div>
+  </section>
+
+  <section class="rv-section" id="tecnica">
+    <h2>Coordenação Técnica · Luisa</h2>
+    <p class="rv-muted">Alunos sumidos, esfriando ou novos com pouca frequência. O professor recupera o aluno antes de qualquer conversa sobre preço.</p>
+    <div class="rv-toolbar">
+      <select class="dash-select" id="filtro-fase-tec" aria-label="Filtrar a lista técnica por fase">
+        <option value="">Todas as fases</option>
+        <option value="Fechar (até 15 dias)">Fechar (até 15 dias)</option>
+        <option value="Preparar (16 a 60 dias)">Preparar (16 a 60 dias)</option>
+        <option value="Cuidar (61 a 120 dias)">Cuidar (61 a 120 dias)</option>
+      </select>
+    </div>
+    <div class="rv-table-wrap">
+      <table class="rv-table" data-source="projecao" data-row-key="aluno,vencimento">
+        <thead><tr>
+          <th data-field="aluno">Aluno</th><th data-field="vencimento">Vence</th><th data-field="perfil">Perfil</th><th data-field="professor">Professor</th>
+          <th data-field="dias_sem_vir">Dias sem vir</th><th data-field="chance_renovar">Chance</th><th data-field="acao">Ação</th><th data-field="mensagem_sugerida">Mensagem sugerida</th>
+        </tr></thead>
+        <tbody data-draw="tabela-tecnica"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="rv-section" id="comercial">
+    <h2>Coordenação Comercial · Maria Luiza</h2>
+    <p class="rv-muted">Alunos que frequentam. O objetivo é renovar antes do vencimento, com primeiro contato 15 dias antes, para não virar rematrícula.</p>
+    <div class="rv-toolbar">
+      <select class="dash-select" id="filtro-fase-com" aria-label="Filtrar a lista comercial por fase">
+        <option value="">Todas as fases</option>
+        <option value="Fechar (até 15 dias)">Fechar (até 15 dias)</option>
+        <option value="Preparar (16 a 60 dias)">Preparar (16 a 60 dias)</option>
+        <option value="Cuidar (61 a 120 dias)">Cuidar (61 a 120 dias)</option>
+      </select>
+    </div>
+    <div class="rv-table-wrap">
+      <table class="rv-table" data-source="projecao" data-row-key="aluno,vencimento">
+        <thead><tr>
+          <th data-field="aluno">Aluno</th><th data-field="vencimento">Vence</th><th data-field="perfil">Perfil</th><th data-field="consultor">Consultor</th>
+          <th data-field="chance_renovar">Chance</th><th data-field="acao">Ação</th><th data-field="mensagem_sugerida">Mensagem sugerida</th>
+        </tr></thead>
+        <tbody data-draw="tabela-comercial"></tbody>
+      </table>
+    </div>
+  </section>
+
 
   <section class="rv-tiles" id="resumo-cards" aria-label="Resumo dos contratos que venceram">
     <div class="rv-tile">
@@ -130,28 +192,10 @@
     </details>
   </section>
 
-  <section class="rv-section" id="acao">
-    <h2>Quem vence até 29/11 e o que fazer</h2>
-    <p class="rv-muted">Risco calculado pela frequência na catraca até 12/11. Alto: nenhum registro ou sem vir desde antes de 29/10. Médio: menos de 1,5 vez por semana.</p>
-    <div class="rv-toolbar">
-      <select class="dash-select" id="filtro-risco" aria-label="Filtrar por risco">
-        <option value="">Todos os riscos</option>
-        <option value="Alto">Risco alto</option>
-        <option value="Médio">Risco médio</option>
-        <option value="Baixo">Risco baixo</option>
-        <option value="Kids">Kids</option>
-      </select>
-      <div class="rv-counts" data-draw="contagem-risco" data-source="risco_resumo"></div>
-    </div>
-    <div class="rv-table-wrap">
-      <table class="rv-table" data-source="a_vencer" data-row-key="aluno">
-        <thead><tr>
-          <th data-field="aluno">Aluno</th><th data-field="vencimento">Vence</th><th data-field="plano">Plano</th><th data-field="consultor">Consultor</th>
-          <th data-field="checkins">Check-ins desde 1/10</th><th data-field="ultimo_checkin">Último check-in</th><th data-field="risco">Risco</th><th data-field="acao_sugerida">Ação sugerida</th>
-        </tr></thead>
-        <tbody data-draw="tabela-acao"></tbody>
-      </table>
-    </div>
+  <section class="rv-section" id="novos">
+    <h2>Quem está chegando</h2>
+    <p>Desde setembro entraram <span class="rv-num" data-draw="n-total" data-source="novos_resumo" data-field="alunos" data-row="0">—</span> alunos novos. <span class="rv-num" data-draw="n-perto" data-source="novos_resumo" data-field="perto_pct" data-row="0">—</span> moram no Cruzeiro, na Octogonal ou no Sudoeste, e a pesquisa de entrada aponta dois caminhos de chegada: passar em frente e indicação. Dos que já têm duas semanas de casa, <span class="rv-num" data-draw="n-sumiu" data-source="novos_resumo" data-field="sumindo_pct" data-row="0">—</span> nunca vieram ou já pararam de vir.</p>
+    <div class="rv-findings" data-draw="novos-blocos" data-source="novos"></div>
   </section>
 
   <section class="rv-section" id="fichas">
@@ -249,11 +293,48 @@
     fn: (contratos) => agrupa(contratos.filter((r) => r.desfecho !== 'Em aberto'), 'fez_coletiva', ['Sim', 'Não'], 'coletiva'),
   });
 
-  dash.calc('risco_resumo', {
-    title: 'Alunos a vencer por risco',
-    description: 'Quantos alunos com vencimento até 29/11 estão em cada faixa de risco.',
-    inputs: ['a_vencer'],
-    fn: (alunos) => ['Alto', 'Médio', 'Baixo', 'Kids'].map((risco) => ({ risco, alunos: alunos.filter((a) => a.risco === risco).length })).filter((r) => r.alunos > 0),
+  dash.calc('projecao_total', {
+    title: 'Projeção: totais dos próximos 4 meses',
+    description: 'Contratos que vencem, soma das chances de renovar e quantos estão com chance baixa.',
+    inputs: ['projecao'],
+    fn: (alunos) => [{ contratos: alunos.length, renovacoes_esperadas: Math.round(alunos.reduce((s, a) => s + a.chance_renovar / 100, 0)), chance_baixa: alunos.filter((a) => a.faixa_chance === 'Baixa').length }],
+  });
+
+  dash.calc('projecao_mes', {
+    title: 'Projeção por mês de vencimento',
+    description: 'Por mês: contratos que vencem, renovações esperadas (soma das chances) e contratos em risco.',
+    inputs: ['projecao'],
+    fn: (alunos) => {
+      const meses = [...new Set(alunos.map((a) => a.mes_vencimento))].sort();
+      return meses.map((mes) => {
+        const g = alunos.filter((a) => a.mes_vencimento === mes);
+        const esperadas = Math.round(g.reduce((s, a) => s + a.chance_renovar / 100, 0));
+        return { mes, contratos: g.length, renovacoes_esperadas: esperadas, em_risco: g.length - esperadas };
+      });
+    },
+  });
+
+  dash.calc('projecao_perfil', {
+    title: 'Alunos por perfil',
+    description: 'Quantos alunos que vencem nos próximos 4 meses estão em cada perfil de ação.',
+    inputs: ['projecao'],
+    fn: (alunos) => ['Sumido', 'Esfriando', 'Novo em risco', 'Kids', 'Família', 'Sênior 60+', 'Fiel'].map((perfil) => ({ perfil, alunos: alunos.filter((a) => a.perfil === perfil).length })).filter((r) => r.alunos > 0),
+  });
+
+  dash.calc('novos_resumo', {
+    title: 'Resumo dos alunos novos',
+    description: 'Total de alunos novos desde setembro, quantos moram nos bairros vizinhos e quantos já pararam de vir.',
+    inputs: ['novos'],
+    fn: (linhas) => {
+      const g = (dim) => linhas.filter((r) => r.dimensao === dim);
+      const bairro = g('Bairro');
+      const total = bairro.reduce((s, r) => s + r.alunos, 0);
+      const perto = bairro.filter((r) => r.grupo !== 'Outros bairros' && r.grupo !== 'Não informado').reduce((s, r) => s + r.alunos, 0);
+      const sem = g('Primeiras semanas');
+      const base = sem.filter((r) => r.grupo !== 'Entrou há menos de 14 dias').reduce((s, r) => s + r.alunos, 0);
+      const sumindo = sem.filter((r) => r.grupo.startsWith('Nunca') || r.grupo.startsWith('Sumiu')).reduce((s, r) => s + r.alunos, 0);
+      return [{ alunos: total, perto_pct: Math.round((perto / total) * 100) + '%', sumindo_pct: Math.round((sumindo / base) * 100) + '%' }];
+    },
   });
 
   dash.calc('cruzamentos', {
@@ -292,9 +373,12 @@
     },
   });
 
-  window.rvFiltro = '';
-  document.querySelectorAll('#filtro-risco').forEach((sel) => {
-    sel.addEventListener('change', () => { window.rvFiltro = sel.value; dash.draw('tabela-acao'); });
+  window.rvFase = { tec: '', com: '' };
+  document.querySelectorAll('#filtro-fase-tec').forEach((sel) => {
+    sel.addEventListener('change', () => { window.rvFase.tec = sel.value; dash.draw('tabela-tecnica'); });
+  });
+  document.querySelectorAll('#filtro-fase-com').forEach((sel) => {
+    sel.addEventListener('change', () => { window.rvFase.com = sel.value; dash.draw('tabela-comercial'); });
   });
 </script>
 
@@ -386,30 +470,107 @@
   dash.draw('graf-freq', barras('por_frequencia', 'faixa', 'Desfecho por frequência'));
   dash.draw('graf-contato', barras('contato_frequentes', 'janela', 'Desfecho pela data do primeiro contato'));
 
-  dash.draw('contagem-risco', (el) => {
-    const s = dash.data('risco_resumo');
+  dash.draw('p-total', valor('projecao_total', 'contratos'));
+  dash.draw('p-esperadas', valor('projecao_total', 'renovacoes_esperadas'));
+  dash.draw('p-baixa', valor('projecao_total', 'chance_baixa'));
+  dash.draw('n-total', valor('novos_resumo', 'alunos'));
+  dash.draw('n-perto', valor('novos_resumo', 'perto_pct'));
+  dash.draw('n-sumiu', valor('novos_resumo', 'sumindo_pct'));
+
+  const NIVEL_PERFIL = { 'Sumido': 'Alto', 'Esfriando': 'Médio', 'Novo em risco': 'Médio', 'Kids': 'Kids', 'Família': 'Baixo', 'Sênior 60+': 'Baixo', 'Fiel': 'Baixo' };
+  const NIVEL_CHANCE = { 'Baixa': 'Alto', 'Média': 'Médio', 'Alta': 'Baixo' };
+  const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+
+  dash.draw('contagem-perfil', (el) => {
+    const s = dash.data('projecao_perfil');
     el.replaceChildren();
-    if (s.status !== 'ok') { el.textContent = '—'; return; }
+    if (s.status !== 'ok' || !Array.isArray(s.data)) { el.textContent = '—'; return; }
     s.data.forEach((r) => {
       const p = document.createElement('span');
-      p.className = 'rv-pill'; p.dataset.level = r.risco;
-      p.textContent = `${r.risco}: ${r.alunos}`;
+      p.className = 'rv-pill'; p.dataset.level = NIVEL_PERFIL[r.perfil] || 'Baixo';
+      p.textContent = `${r.perfil}: ${r.alunos}`;
       el.append(p);
     });
   });
 
-  dash.draw('tabela-acao', (tb) => {
-    const s = dash.data('a_vencer');
+  dash.draw('graf-projecao', (el) => {
+    const s = dash.data('projecao_mes');
+    if (s.status !== 'ok' || !Array.isArray(s.data)) { el.textContent = s.status === 'error' ? 'Falha ao carregar' : '—'; return; }
+    el.replaceChildren();
+    const rows = s.data;
+    const W = Math.max(el.clientWidth, 280), H = 220, m = { t: 18, r: 8, b: 26, l: 8 };
+    const x = d3.scaleBand().domain(rows.map((r) => r.mes)).range([m.l, W - m.r]).padding(0.28);
+    const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.contratos) || 1]).nice().range([H - m.b, m.t]);
+    const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
+      .attr('aria-label', 'Projeção por mês: ' + rows.map((r) => `${r.mes}, ${r.contratos} contratos, ${r.renovacoes_esperadas} renovações esperadas`).join('; '));
+    const tip = d3.select(el).append('div').attr('class', 'rv-tip').attr('hidden', '');
+    rows.forEach((r) => {
+      const g = svg.append('g');
+      const x0 = x(r.mes), bw = x.bandwidth();
+      const yEsp = y(r.renovacoes_esperadas), yTot = y(r.contratos);
+      g.append('rect').attr('x', x0).attr('y', yEsp).attr('width', bw).attr('height', y(0) - yEsp).attr('rx', 3).style('fill', 'var(--color-ok)');
+      g.append('rect').attr('x', x0).attr('y', yTot).attr('width', bw).attr('height', Math.max(yEsp - yTot - 1, 0)).attr('rx', 3).style('fill', 'var(--color-bad)');
+      g.append('text').attr('class', 'rv-n').attr('x', x0 + bw / 2).attr('y', yTot - 5).attr('text-anchor', 'middle').text(`${r.renovacoes_esperadas} de ${r.contratos}`);
+      const [ano, mm] = r.mes.split('-');
+      g.append('text').attr('class', 'rv-lbl').attr('x', x0 + bw / 2).attr('y', H - 8).attr('text-anchor', 'middle').text(`${MESES[+mm - 1]}/${ano.slice(2)}`);
+      g.append('rect').attr('x', x0).attr('y', m.t).attr('width', bw).attr('height', H - m.b - m.t).style('fill', 'transparent')
+        .on('pointermove', (ev) => {
+          const [mx, my] = d3.pointer(ev, el);
+          tip.attr('hidden', null).text(`${MESES[+mm - 1]}/${ano}: ${r.contratos} vencem · ${r.renovacoes_esperadas} renovações esperadas · ${r.em_risco} em risco`)
+            .style('left', Math.min(mx + 12, el.clientWidth - 260) + 'px').style('top', (my - 34) + 'px');
+        })
+        .on('pointerleave', () => tip.attr('hidden', ''));
+    });
+  });
+
+  const tabelaDono = (dono, chaveFiltro, colunas) => (tb) => {
+    const s = dash.data('projecao');
     tb.replaceChildren();
     if (s.status !== 'ok') return;
-    const f = window.rvFiltro || '';
-    s.data.filter((r) => !f || r.risco === f).forEach((r) => {
+    const f = window.rvFase[chaveFiltro] || '';
+    s.data.filter((r) => r.dono.startsWith(dono) && (!f || r.fase === f)).forEach((r) => {
       const tr = document.createElement('tr');
+      tr.dataset.key = `${encodeURIComponent(r.aluno)},${encodeURIComponent(r.vencimento)}`;
       const cel = (t, cls) => { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = t; tr.append(td); return td; };
-      cel(r.aluno); cel(fmtData(r.vencimento), 'n'); cel(r.plano); cel(r.consultor); cel(String(r.checkins), 'n'); cel(fmtData(r.ultimo_checkin), 'n');
-      const td = cel(''); const p = document.createElement('span'); p.className = 'rv-pill'; p.dataset.level = r.risco; p.textContent = r.risco; td.append(p);
-      cel(r.acao_sugerida, 'wide');
+      for (const c of colunas) {
+        if (c === 'vencimento') cel(fmtData(r.vencimento), 'n');
+        else if (c === 'perfil') { const td = cel(''); const p = document.createElement('span'); p.className = 'rv-pill'; p.dataset.level = NIVEL_PERFIL[r.perfil] || 'Baixo'; p.textContent = r.perfil; td.append(p); }
+        else if (c === 'chance_renovar') { const td = cel('', 'n'); const p = document.createElement('span'); p.className = 'rv-pill'; p.dataset.level = NIVEL_CHANCE[r.faixa_chance]; p.textContent = r.chance_renovar + '%'; td.append(p); }
+        else if (c === 'dias_sem_vir') cel(r.dias_sem_vir == null ? 'Nunca veio' : String(r.dias_sem_vir), 'n');
+        else if (c === 'mensagem_sugerida') {
+          const td = cel('', 'wide'); const txt = document.createElement('div'); txt.textContent = r.mensagem_sugerida;
+          const b = document.createElement('button'); b.type = 'button'; b.className = 'rv-copy'; b.textContent = 'Copiar mensagem';
+          b.addEventListener('click', () => {
+            const ok = () => { b.textContent = 'Copiada'; setTimeout(() => { b.textContent = 'Copiar mensagem'; }, 1600); };
+            const sel = () => { const rg = document.createRange(); rg.selectNodeContents(txt); const ss = window.getSelection(); ss.removeAllRanges(); ss.addRange(rg); };
+            try { navigator.clipboard.writeText(r.mensagem_sugerida).then(ok, sel); } catch (e) { sel(); }
+          });
+          td.append(txt, b);
+        } else cel(r[c] == null ? '—' : String(r[c]), c === 'acao' ? 'wide' : '');
+      }
       tb.append(tr);
+    });
+  };
+  dash.draw('tabela-tecnica', tabelaDono('Luisa', 'tec', ['aluno', 'vencimento', 'perfil', 'professor', 'dias_sem_vir', 'chance_renovar', 'acao', 'mensagem_sugerida']));
+  dash.draw('tabela-comercial', tabelaDono('Maria Luiza', 'com', ['aluno', 'vencimento', 'perfil', 'consultor', 'chance_renovar', 'acao', 'mensagem_sugerida']));
+
+  dash.draw('novos-blocos', (el) => {
+    const s = dash.data('novos');
+    el.replaceChildren();
+    if (s.status !== 'ok') return;
+    const dims = [...new Set(s.data.map((r) => r.dimensao))].filter((d) => d !== 'Mês de entrada');
+    dims.forEach((dim) => {
+      const box = document.createElement('div'); box.className = 'rv-novo';
+      const h = document.createElement('strong'); h.textContent = dim; box.append(h);
+      s.data.filter((r) => r.dimensao === dim).slice(0, 6).forEach((r) => {
+        const linha = document.createElement('div'); linha.className = 'rv-barra';
+        const rot = document.createElement('span'); rot.textContent = r.grupo;
+        const trilho = document.createElement('span'); trilho.className = 'rv-trilho';
+        const fill = document.createElement('i'); fill.style.width = r.pct + '%'; trilho.append(fill);
+        const v = document.createElement('span'); v.className = 'rv-v'; v.textContent = `${r.pct}% · ${r.alunos}`;
+        linha.append(rot, trilho, v); box.append(linha);
+      });
+      el.append(box);
     });
   });
 
