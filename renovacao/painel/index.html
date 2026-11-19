@@ -45,6 +45,12 @@
   .rv-pill[data-level="Alto"], .rv-pill[data-level="Não voltou"] { color: var(--color-bad); }
   .rv-pill[data-level="Médio"], .rv-pill[data-level="Rematrícula"], .rv-pill[data-level="Kids"], .rv-pill[data-level="Em aberto"] { color: var(--color-warn); }
   .rv-pill[data-level="Baixo"], .rv-pill[data-level="Renovou no prazo"] { color: var(--color-ok); }
+  .rv-meses { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); }
+  .rv-mes { font: inherit; font-size: var(--cds-font-size-body); padding: 6px 14px; border-radius: 999px; border: 1px solid var(--color-border-line); background: var(--color-panel); color: var(--color-fg); cursor: pointer; font-variant-numeric: tabular-nums; }
+  .rv-mes[aria-pressed="true"] { background: var(--color-fg); color: var(--color-bg); border-color: var(--color-fg); }
+  .rv-mes:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+  .rv-msg summary { cursor: pointer; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); white-space: nowrap; }
+  .rv-msg[open] summary { margin-bottom: 6px; }
   .rv-copy { margin-top: 6px; font: inherit; font-size: var(--cds-font-size-caption); padding: 3px 10px; border-radius: var(--cds-radius); border: 1px solid var(--color-border-line); background: var(--color-panel); color: var(--color-fg); cursor: pointer; }
   .rv-copy:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
   .rv-novo { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: flex; flex-direction: column; gap: 6px; min-width: 0; }
@@ -76,6 +82,7 @@
   <section class="rv-section" id="tecnica">
     <h2>Coordenação Técnica · Luisa</h2>
     <p class="rv-muted">Alunos sumidos, esfriando ou novos com pouca frequência. O professor recupera o aluno antes de qualquer conversa sobre preço.</p>
+    <div class="rv-meses" data-draw="meses-tec" data-source="projecao" role="group" aria-label="Mês de vencimento da lista técnica"></div>
     <div class="rv-toolbar">
       <select class="dash-select" id="filtro-fase-tec" aria-label="Filtrar a lista técnica por fase">
         <option value="">Todas as fases</option>
@@ -83,12 +90,13 @@
         <option value="Preparar (16 a 60 dias)">Preparar (16 a 60 dias)</option>
         <option value="Cuidar (mais de 60 dias)">Cuidar (mais de 60 dias)</option>
       </select>
+      <span class="rv-muted" data-draw="resumo-tec"></span>
     </div>
     <div class="rv-table-wrap">
       <table class="rv-table" data-source="projecao" data-row-key="aluno,vencimento">
         <thead><tr>
           <th data-field="aluno">Aluno</th><th data-field="vencimento">Vence</th><th data-field="perfil">Perfil</th><th data-field="professor">Professor</th>
-          <th data-field="dias_sem_vir">Dias sem vir</th><th data-field="chance_renovar">Chance</th><th data-field="acao">Ação</th><th data-field="mensagem_sugerida">Mensagem sugerida</th>
+          <th data-field="dias_sem_vir">Dias sem vir</th><th data-field="chance_renovar">Chance</th><th data-field="acao">Ação</th><th data-field="mensagem_sugerida">Mensagem</th>
         </tr></thead>
         <tbody data-draw="tabela-tecnica"></tbody>
       </table>
@@ -98,6 +106,7 @@
   <section class="rv-section" id="comercial">
     <h2>Coordenação Comercial · Maria Luiza</h2>
     <p class="rv-muted">Alunos que frequentam. O objetivo é renovar antes do vencimento, com primeiro contato 15 dias antes, para não virar rematrícula.</p>
+    <div class="rv-meses" data-draw="meses-com" data-source="projecao" role="group" aria-label="Mês de vencimento da lista comercial"></div>
     <div class="rv-toolbar">
       <select class="dash-select" id="filtro-fase-com" aria-label="Filtrar a lista comercial por fase">
         <option value="">Todas as fases</option>
@@ -105,12 +114,13 @@
         <option value="Preparar (16 a 60 dias)">Preparar (16 a 60 dias)</option>
         <option value="Cuidar (mais de 60 dias)">Cuidar (mais de 60 dias)</option>
       </select>
+      <span class="rv-muted" data-draw="resumo-com"></span>
     </div>
     <div class="rv-table-wrap">
       <table class="rv-table" data-source="projecao" data-row-key="aluno,vencimento">
         <thead><tr>
           <th data-field="aluno">Aluno</th><th data-field="vencimento">Vence</th><th data-field="perfil">Perfil</th><th data-field="consultor">Consultor</th>
-          <th data-field="chance_renovar">Chance</th><th data-field="acao">Ação</th><th data-field="mensagem_sugerida">Mensagem sugerida</th>
+          <th data-field="chance_renovar">Chance</th><th data-field="acao">Ação</th><th data-field="mensagem_sugerida">Mensagem</th>
         </tr></thead>
         <tbody data-draw="tabela-comercial"></tbody>
       </table>
@@ -374,11 +384,12 @@
   });
 
   window.rvFase = { tec: '', com: '' };
+  window.rvMes = { tec: null, com: null };
   document.querySelectorAll('#filtro-fase-tec').forEach((sel) => {
-    sel.addEventListener('change', () => { window.rvFase.tec = sel.value; dash.draw('tabela-tecnica'); });
+    sel.addEventListener('change', () => { window.rvFase.tec = sel.value; dash.draw('tabela-tecnica'); dash.draw('resumo-tec'); });
   });
   document.querySelectorAll('#filtro-fase-com').forEach((sel) => {
-    sel.addEventListener('change', () => { window.rvFase.com = sel.value; dash.draw('tabela-comercial'); });
+    sel.addEventListener('change', () => { window.rvFase.com = sel.value; dash.draw('tabela-comercial'); dash.draw('resumo-com'); });
   });
 </script>
 
@@ -523,12 +534,45 @@
     });
   });
 
+  const NOME_MES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+  const rotuloMes = (m) => { const [a, mm] = m.split('-'); return `${NOME_MES[+mm - 1][0].toUpperCase()}${NOME_MES[+mm - 1].slice(1)}/${a.slice(2)}`; };
+  const linhasDono = (dados, dono) => dados.filter((r) => r.dono.startsWith(dono));
+  const mesAtivo = (dados, dono, k) => {
+    const meses = [...new Set(linhasDono(dados, dono).map((r) => r.mes_vencimento))].sort();
+    if (!window.rvMes[k] || !meses.includes(window.rvMes[k])) window.rvMes[k] = meses[0] || null;
+    return { meses, mes: window.rvMes[k] };
+  };
+  const filtradas = (dados, dono, k) => {
+    const { mes } = mesAtivo(dados, dono, k);
+    const f = window.rvFase[k] || '';
+    return linhasDono(dados, dono).filter((r) => r.mes_vencimento === mes && (!f || r.fase === f))
+      .sort((a, b) => a.vencimento.localeCompare(b.vencimento) || a.chance_renovar - b.chance_renovar);
+  };
+  const chipsMes = (dono, k, tabela, resumo) => (el) => {
+    const s = dash.data('projecao');
+    el.replaceChildren();
+    if (s.status !== 'ok') return;
+    const { meses, mes } = mesAtivo(s.data, dono, k);
+    meses.forEach((m) => {
+      const n = linhasDono(s.data, dono).filter((r) => r.mes_vencimento === m).length;
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'rv-mes';
+      b.setAttribute('aria-pressed', String(m === mes)); b.textContent = `${rotuloMes(m)} · ${n}`;
+      b.addEventListener('click', () => { window.rvMes[k] = m; dash.draw(`meses-${k}`); dash.draw(tabela); dash.draw(resumo); });
+      el.append(b);
+    });
+  };
+  const resumoMes = (dono, k) => (el) => {
+    const s = dash.data('projecao');
+    if (s.status !== 'ok') { el.textContent = ''; return; }
+    const rows = filtradas(s.data, dono, k);
+    const baixa = rows.filter((r) => r.faixa_chance === 'Baixa').length;
+    el.textContent = rows.length ? `${rows.length} alunos neste filtro · ${baixa} com chance baixa` : 'Nenhum aluno neste filtro';
+  };
   const tabelaDono = (dono, chaveFiltro, colunas) => (tb) => {
     const s = dash.data('projecao');
     tb.replaceChildren();
     if (s.status !== 'ok') return;
-    const f = window.rvFase[chaveFiltro] || '';
-    s.data.filter((r) => r.dono.startsWith(dono) && (!f || r.fase === f)).forEach((r) => {
+    filtradas(s.data, dono, chaveFiltro).forEach((r) => {
       const tr = document.createElement('tr');
       tr.dataset.key = `${encodeURIComponent(r.aluno)},${encodeURIComponent(r.vencimento)}`;
       const cel = (t, cls) => { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = t; tr.append(td); return td; };
@@ -538,19 +582,26 @@
         else if (c === 'chance_renovar') { const td = cel('', 'n'); const p = document.createElement('span'); p.className = 'rv-pill'; p.dataset.level = NIVEL_CHANCE[r.faixa_chance]; p.textContent = r.chance_renovar + '%'; td.append(p); }
         else if (c === 'dias_sem_vir') cel(r.dias_sem_vir == null ? 'Nunca veio' : String(r.dias_sem_vir), 'n');
         else if (c === 'mensagem_sugerida') {
-          const td = cel('', 'wide'); const txt = document.createElement('div'); txt.textContent = r.mensagem_sugerida;
+          const td = cel('', 'wide');
+          const det = document.createElement('details'); det.className = 'rv-msg';
+          const sum = document.createElement('summary'); sum.textContent = 'Ver mensagem';
+          const txt = document.createElement('div'); txt.textContent = r.mensagem_sugerida;
           const b = document.createElement('button'); b.type = 'button'; b.className = 'rv-copy'; b.textContent = 'Copiar mensagem';
           b.addEventListener('click', () => {
             const ok = () => { b.textContent = 'Copiada'; setTimeout(() => { b.textContent = 'Copiar mensagem'; }, 1600); };
             const sel = () => { const rg = document.createRange(); rg.selectNodeContents(txt); const ss = window.getSelection(); ss.removeAllRanges(); ss.addRange(rg); };
             try { navigator.clipboard.writeText(r.mensagem_sugerida).then(ok, sel); } catch (e) { sel(); }
           });
-          td.append(txt, b);
+          det.append(sum, txt, b); td.append(det);
         } else cel(r[c] == null ? '—' : String(r[c]), c === 'acao' ? 'wide' : '');
       }
       tb.append(tr);
     });
   };
+  dash.draw('meses-tec', chipsMes('Luisa', 'tec', 'tabela-tecnica', 'resumo-tec'));
+  dash.draw('meses-com', chipsMes('Maria Luiza', 'com', 'tabela-comercial', 'resumo-com'));
+  dash.draw('resumo-tec', resumoMes('Luisa', 'tec'));
+  dash.draw('resumo-com', resumoMes('Maria Luiza', 'com'));
   dash.draw('tabela-tecnica', tabelaDono('Luisa', 'tec', ['aluno', 'vencimento', 'perfil', 'professor', 'dias_sem_vir', 'chance_renovar', 'acao', 'mensagem_sugerida']));
   dash.draw('tabela-comercial', tabelaDono('Maria Luiza', 'com', ['aluno', 'vencimento', 'perfil', 'consultor', 'chance_renovar', 'acao', 'mensagem_sugerida']));
 
