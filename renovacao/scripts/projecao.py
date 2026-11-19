@@ -148,7 +148,7 @@ for mid, m in vencer.items():
     elif dias_venc <= 60:
         fase = "Preparar (16 a 60 dias)"
     else:
-        fase = "Cuidar (61 a 120 dias)"
+        fase = "Cuidar (mais de 60 dias)"
 
     nome = primeiro_nome(c.get("full_name"))
     msg = MSG[perfil].format(nome=nome.split(" ")[0], prof=professor or "o professor", cons=consultor if consultor != "Sem consultor" else "a equipe",
@@ -165,12 +165,12 @@ for mid, m in vencer.items():
         "acao": acao, "mensagem_sugerida": msg,
     })
 
-ordem = {"Fechar (até 15 dias)": 0, "Preparar (16 a 60 dias)": 1, "Cuidar (61 a 120 dias)": 2}
+ordem = {"Fechar (até 15 dias)": 0, "Preparar (16 a 60 dias)": 1, "Cuidar (mais de 60 dias)": 2}
 rows.sort(key=lambda x: (ordem[x["fase"]], x["chance_renovar"], x["vencimento"]))
 codigo = pathlib.Path(__file__).read_text(encoding="utf-8")
 meta = [{"label": "projecao.py", "value": codigo, "type": "code", "lang": "python"},
         {"label": "Calculado em", "value": HOJE.isoformat()},
-        {"label": "Fonte", "value": "OctaGym: alunos com contrato vencendo nos próximos 120 dias, responsáveis e sinais de risco"}]
+        {"label": "Fonte", "value": "OctaGym: alunos com contrato vencendo até 31/03/2027, responsáveis e sinais de risco"}]
 (BASE / "saida").mkdir(exist_ok=True)
 json.dump({"rows": rows, "meta": meta}, open(BASE / "saida/projecao.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(len(rows))
