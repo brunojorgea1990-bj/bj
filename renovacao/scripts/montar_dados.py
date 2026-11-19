@@ -1,6 +1,8 @@
 """Monta os dados do painel de renovacao Fit One a partir das fichas levantadas no OctaGym.
 
 Entradas: dados/fichas_2026-11.csv (contratos encerrados, com desfecho)
+          dados/perfil_2026-11.csv (tempo de casa, idade, bairro, cadastro facial)
+          dados/extras_2026-11.csv (familia na academia e uso de convenio, das notas e enderecos)
           dados/a_vencer_2026-11.csv (contratos que ainda vao vencer)
 Saidas:   saida/contratos_encerrados.json e saida/a_vencer.json, no formato {rows, meta}.
 
@@ -43,6 +45,29 @@ def janela_contato(antec):
         return "4 a 9 dias antes"
     return "3 dias antes ou depois"
 
+perfil = {r["member_id"]: r for r in csv.DictReader(open(BASE / "dados/perfil_2026-11.csv", encoding="utf-8"))}
+extras = {r["member_id"]: r for r in csv.DictReader(open(BASE / "dados/extras_2026-11.csv", encoding="utf-8"))}
+
+def faixa_casa(anos):
+    return "Menos de 2 anos" if anos < 2 else ("2 a 5 anos" if anos < 5 else "5 anos ou mais")
+
+def faixa_idade(anos):
+    return "Menos de 30" if anos < 30 else ("30 a 44" if anos < 45 else ("45 a 59" if anos < 60 else "60 ou mais"))
+
+def perfil_campos(mid, fim, kids):
+    p, x = perfil[mid], extras.get(mid[:8], {})
+    casa = (fim - d(p["desde"])).days / 365.25
+    idade = (fim - d(p["nascimento"])).days / 365.25
+    bairro = p["bairro"].title() if p["bairro"] in ("CRUZEIRO NOVO", "SETOR SUDOESTE") else "Outros bairros"
+    return {
+        "tempo_de_casa": faixa_casa(casa),
+        "faixa_idade": "Kids" if kids else faixa_idade(idade),
+        "bairro": bairro,
+        "treina_com_familia": "Sim" if x.get("familia") == "S" else "Não",
+        "migrou_para_convenio": "Sim" if x.get("treina_por_convenio_apos_vencer") == "S" else "Não",
+        "rosto_cadastrado": "Sim" if p["facial_cadastrado"] == "S" else "Não",
+    }
+
 encerrados = []
 for i, r in enumerate(csv.DictReader(open(BASE / "dados/fichas_2026-11.csv", encoding="utf-8")), 1):
     fim, kids = d(r["fim"]), "KIDS" in r["plano"]
@@ -70,6 +95,7 @@ for i, r in enumerate(csv.DictReader(open(BASE / "dados/fichas_2026-11.csv", enc
         "desfecho": {"renovou": "Renovou no prazo", "rematricula": "Rematrícula", "nao_voltou": "Não voltou", "em_aberto": "Em aberto"}[r["desfecho"]],
         "novo_contrato_em": r["data_novo_contrato"] or None,
         "observacao": r["obs"],
+        **perfil_campos(r["member_id"], fim, kids),
     })
 
 NOMES = {
