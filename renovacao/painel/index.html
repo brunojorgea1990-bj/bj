@@ -1,0 +1,346 @@
+<meta name="dash-one-writer">
+<style>
+  .rv { display: flex; flex-direction: column; gap: var(--cds-gap-xl); color: var(--color-fg); font-family: var(--font-anthropic-sans); }
+  .rv-head { display: flex; flex-direction: column; gap: var(--cds-gap-sm); max-width: 70ch; }
+  .rv-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; text-wrap: balance; }
+  .rv-lede { font-size: var(--cds-font-size-heading); line-height: 1.45; margin: 0; }
+  .rv-sub { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: 0; }
+  .rv-num { font-variant-numeric: tabular-nums; font-weight: var(--cds-font-weight-medium); }
+  .rv-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--cds-gap-md); }
+  .rv-tile { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: flex; flex-direction: column; gap: var(--cds-gap-xs); min-width: 0; }
+  .rv-tile-label { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); letter-spacing: .02em; }
+  .rv-tile-value { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 2.2rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .rv-tile-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .rv-tile[data-tone="ok"] .rv-tile-value { color: var(--color-ok); }
+  .rv-tile[data-tone="warn"] .rv-tile-value { color: var(--color-warn); }
+  .rv-tile[data-tone="bad"] .rv-tile-value { color: var(--color-bad); }
+  .rv-section { display: flex; flex-direction: column; gap: var(--cds-gap-md); min-width: 0; }
+  .rv-section h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; text-wrap: balance; }
+  .rv-section p { margin: 0; max-width: 70ch; line-height: 1.5; }
+  .rv-muted { color: var(--color-fg-muted); }
+  .rv-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .rv-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .rv-legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .rv-sw-ok { background: var(--color-ok); } .rv-sw-warn { background: var(--color-warn); } .rv-sw-bad { background: var(--color-bad); }
+  .rv-chart { position: relative; min-height: 180px; }
+  .rv-chart svg { display: block; overflow: visible; }
+  .rv-chart .rv-lbl { fill: var(--color-fg); font-size: 13px; }
+  .rv-chart .rv-n { fill: var(--cds-text-secondary); font-size: 12px; }
+  .rv-chart .rv-seg-txt { font-size: 12px; font-weight: 600; fill: var(--color-bg); pointer-events: none; }
+  .rv-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 6px 10px; font-size: var(--cds-font-size-caption); white-space: nowrap; z-index: 2; }
+  .rv-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--cds-gap-xl); }
+  .rv-findings { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--cds-gap-md); margin: 0; padding: 0; list-style: none; }
+  .rv-findings li { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); line-height: 1.5; min-width: 0; }
+  .rv-findings strong { display: block; margin-bottom: 4px; }
+  .rv-toolbar { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); align-items: center; }
+  .rv-counts { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); font-size: var(--cds-font-size-caption); }
+  .rv-table-wrap { overflow-x: auto; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); }
+  .rv-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-body); }
+  .rv-table th { text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); padding: 8px 10px; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; background: var(--color-panel); }
+  .rv-table td { padding: 8px 10px; border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+  .rv-table tr:last-child td { border-bottom: 0; }
+  .rv-table td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .rv-table td.wide { min-width: 240px; }
+  .rv-pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); white-space: nowrap; border: 1px solid currentColor; }
+  .rv-pill[data-level="Alto"], .rv-pill[data-level="Não voltou"] { color: var(--color-bad); }
+  .rv-pill[data-level="Médio"], .rv-pill[data-level="Rematrícula"], .rv-pill[data-level="Kids"], .rv-pill[data-level="Em aberto"] { color: var(--color-warn); }
+  .rv-pill[data-level="Baixo"], .rv-pill[data-level="Renovou no prazo"] { color: var(--color-ok); }
+  .rv-notes summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
+  .rv-notes ul { margin: var(--cds-gap-sm) 0 0; padding-left: 1.2em; line-height: 1.55; max-width: 75ch; }
+</style>
+
+<div class="rv">
+  <header class="rv-head" id="topo">
+    <h1 class="rv-title">Por que o aluno da Fit One renova</h1>
+    <p class="rv-lede">Dos <span class="rv-num" data-draw="lede-total" data-source="resumo" data-field="decididos" data-row="0">—</span> contratos que venceram de 1 a 18 de novembro, <span class="rv-num" data-draw="lede-renovou" data-source="resumo" data-field="renovou" data-row="0">—</span> renovaram no prazo. Nenhum dos <span class="rv-num" data-draw="lede-zero" data-source="por_frequencia" data-field="contratos" data-where="faixa=Sem registro na catraca">—</span> alunos sem registro na catraca voltou. Entre quem vinha 1,5 vez por semana ou mais, <span class="rv-num" data-draw="lede-freq" data-source="frequentes" data-field="voltou_pct" data-row="0">—</span> voltaram.</p>
+    <p class="rv-sub">Piloto com os contratos de prazo fixo que venceram em novembro de 2026. Renovou = novo contrato até a data de vencimento. Rematrícula = voltou depois do vencimento.</p>
+  </header>
+
+  <section class="rv-tiles" id="resumo-cards" aria-label="Resumo dos contratos que venceram">
+    <div class="rv-tile">
+      <span class="rv-tile-label">Contratos com desfecho</span>
+      <span class="rv-tile-value" data-draw="t-total" data-source="resumo" data-field="decididos" data-row="0">—</span>
+      <span class="rv-tile-note">Venceram de 01/11 a 18/11; mais <span data-draw="t-aberto" data-source="resumo" data-field="em_aberto" data-row="0">—</span> ainda em aberto</span>
+    </div>
+    <div class="rv-tile" data-tone="ok">
+      <span class="rv-tile-label">Renovaram no prazo</span>
+      <span class="rv-tile-value" data-draw="t-ren" data-source="resumo" data-field="renovou_pct" data-row="0">—</span>
+      <span class="rv-tile-note"><span data-draw="t-ren-n" data-source="resumo" data-field="renovou" data-row="0">—</span> contratos</span>
+    </div>
+    <div class="rv-tile" data-tone="warn">
+      <span class="rv-tile-label">Voltaram depois do vencimento</span>
+      <span class="rv-tile-value" data-draw="t-rem" data-source="resumo" data-field="rematricula_pct" data-row="0">—</span>
+      <span class="rv-tile-note"><span data-draw="t-rem-n" data-source="resumo" data-field="rematricula" data-row="0">—</span> rematrículas que podiam ser renovações</span>
+    </div>
+    <div class="rv-tile" data-tone="bad">
+      <span class="rv-tile-label">Não voltaram</span>
+      <span class="rv-tile-value" data-draw="t-nv" data-source="resumo" data-field="nao_voltou_pct" data-row="0">—</span>
+      <span class="rv-tile-note"><span data-draw="t-nv-n" data-source="resumo" data-field="nao_voltou" data-row="0">—</span> contratos</span>
+    </div>
+  </section>
+
+  <div class="rv-grid2">
+    <section class="rv-section" id="frequencia">
+      <h2>Quem vem à academia renova. Quem sumiu não volta.</h2>
+      <p class="rv-muted">Desfecho por frequência na catraca desde 1º de outubro.</p>
+      <div class="rv-legend" aria-hidden="true"><span><i class="rv-sw-ok"></i>Renovou no prazo</span><span><i class="rv-sw-warn"></i>Rematrícula</span><span><i class="rv-sw-bad"></i>Não voltou</span></div>
+      <div class="rv-chart" data-draw="graf-freq" data-source="por_frequencia"></div>
+    </section>
+    <section class="rv-section" id="contato">
+      <h2>Contato tardio vira rematrícula</h2>
+      <p class="rv-muted">Só alunos que frequentavam: desfecho pela data do primeiro contato de renovação.</p>
+      <div class="rv-legend" aria-hidden="true"><span><i class="rv-sw-ok"></i>Renovou no prazo</span><span><i class="rv-sw-warn"></i>Rematrícula</span><span><i class="rv-sw-bad"></i>Não voltou</span></div>
+      <div class="rv-chart" data-draw="graf-contato" data-source="contato_frequentes"></div>
+    </section>
+  </div>
+
+  <section class="rv-section" id="achados">
+    <h2>O que os números mostram até agora</h2>
+    <ul class="rv-findings">
+      <li><strong>Frequência é o sinal mais forte</strong>Os <span class="rv-num" data-draw="f1-n" data-source="por_frequencia" data-field="contratos" data-where="faixa=Sem registro na catraca">—</span> alunos sem nenhum registro na catraca desde outubro não voltaram. Esse sinal aparece semanas antes do vencimento.</li>
+      <li><strong>O prazo do contato decide renovação ou rematrícula</strong>Entre alunos que frequentavam, quem recebeu o primeiro contato 10 dias ou mais antes renovou no prazo em <span class="rv-num" data-draw="f2-cedo" data-source="contato_frequentes" data-field="renovou_pct" data-where="janela=10 dias ou mais antes">—</span> dos casos; com contato a 3 dias ou menos, em <span class="rv-num" data-draw="f2-tarde" data-source="contato_frequentes" data-field="renovou_pct" data-where="janela=3 dias antes ou depois">—</span>.</li>
+      <li><strong>Aula coletiva segura o aluno</strong>Quem fez ao menos uma aula coletiva voltou em <span class="rv-num" data-draw="f3-sim" data-source="por_coletiva" data-field="voltou_pct" data-where="coletiva=Sim">—</span> dos casos; quem não fez, em <span class="rv-num" data-draw="f3-nao" data-source="por_coletiva" data-field="voltou_pct" data-where="coletiva=Não">—</span>. Amostra ainda pequena.</li>
+      <li><strong>Saídas que viram concorrência</strong>Um aluno deixou o plano e seguiu treinando pelo Wellhub. Outro saiu por motivo familiar. Esses motivos só aparecem quando o consultor registra a conversa.</li>
+    </ul>
+  </section>
+
+  <section class="rv-section" id="acao">
+    <h2>Quem vence até 29/11 e o que fazer</h2>
+    <p class="rv-muted">Risco calculado pela frequência na catraca até 12/11. Alto: nenhum registro ou sem vir desde antes de 29/10. Médio: menos de 1,5 vez por semana.</p>
+    <div class="rv-toolbar">
+      <select class="dash-select" id="filtro-risco" aria-label="Filtrar por risco">
+        <option value="">Todos os riscos</option>
+        <option value="Alto">Risco alto</option>
+        <option value="Médio">Risco médio</option>
+        <option value="Baixo">Risco baixo</option>
+        <option value="Kids">Kids</option>
+      </select>
+      <div class="rv-counts" data-draw="contagem-risco" data-source="risco_resumo"></div>
+    </div>
+    <div class="rv-table-wrap">
+      <table class="rv-table" data-source="a_vencer" data-row-key="aluno">
+        <thead><tr>
+          <th data-field="aluno">Aluno</th><th data-field="vencimento">Vence</th><th data-field="plano">Plano</th><th data-field="consultor">Consultor</th>
+          <th data-field="checkins">Check-ins desde 1/10</th><th data-field="ultimo_checkin">Último check-in</th><th data-field="risco">Risco</th><th data-field="acao_sugerida">Ação sugerida</th>
+        </tr></thead>
+        <tbody data-draw="tabela-acao"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="rv-section" id="fichas">
+    <details class="rv-notes">
+      <summary>Fichas dos contratos que venceram (sem nome do aluno)</summary>
+      <div class="rv-table-wrap" style="margin-top: var(--cds-gap-sm)">
+        <table class="rv-table" data-source="contratos_encerrados" data-row-key="contrato">
+          <thead><tr>
+            <th data-field="contrato">Ficha</th><th data-field="plano">Plano</th><th data-field="vencimento">Venceu</th><th data-field="freq_semana">Vezes por semana</th>
+            <th data-field="aulas_coletivas">Aulas coletivas</th><th data-field="contatos_registrados">Contatos</th><th data-field="dias_antes_do_vencimento">1º contato (dias antes)</th>
+            <th data-field="desfecho">Desfecho</th><th data-field="observacao">Observação</th>
+          </tr></thead>
+          <tbody data-draw="tabela-fichas"></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="rv-section" id="notas">
+    <details class="rv-notes">
+      <summary>Como os dados foram levantados e cuidados na leitura</summary>
+      <ul>
+        <li>Cada ficha foi montada no OctaGym com a linha do tempo do aluno (contratos, contatos registrados, aulas) e os registros da catraca.</li>
+        <li>O OctaGym só tem catraca a partir de outubro de 2026 e aulas a partir de setembro. O histórico antigo veio do Pacto sem comportamento.</li>
+        <li>A catraca quase não registrou entradas de 13 a 17/11 (cerca de 70 a 220 por dia, contra 800 normalmente). Por isso a frequência é contada até 12/11.</li>
+        <li>Contratos de 1 mês criados como "ponte" da migração do Pacto, bolsas e o cadastro de teste ficaram fora.</li>
+        <li>Planos Kids não entram nas faixas de frequência, porque a criança nem sempre passa na catraca.</li>
+        <li>Um aluno fez aula de Spinning sem registro na catraca. "Sem registro" pode, em poucos casos, ser falha de reconhecimento facial.</li>
+        <li>São 34 contratos: os padrões são fortes, mas os percentuais ainda vão mudar. A base cresce cerca de 80 contratos por mês.</li>
+      </ul>
+    </details>
+  </section>
+</div>
+
+<script>
+  const ORDEM_FAIXA = ['Sem registro na catraca', 'Menos de 1,5x por semana', '1,5 a 3x por semana', '3x ou mais por semana'];
+  const ORDEM_JANELA = ['10 dias ou mais antes', '4 a 9 dias antes', '3 dias antes ou depois', 'Sem contato registrado'];
+  const decididos = (rows) => rows.filter((r) => r.desfecho !== 'Em aberto');
+  const pct = (a, b) => (b ? Math.round((a / b) * 100) : null);
+  const agrupa = (rows, campo, ordem, nomeChave) => {
+    const out = [];
+    for (const k of ordem) {
+      const g = rows.filter((r) => r[campo] === k);
+      if (!g.length) continue;
+      const ren = g.filter((r) => r.desfecho === 'Renovou no prazo').length;
+      const rem = g.filter((r) => r.desfecho === 'Rematrícula').length;
+      const nv = g.filter((r) => r.desfecho === 'Não voltou').length;
+      out.push({ [nomeChave]: k, contratos: g.length, renovou: ren, rematricula: rem, nao_voltou: nv, renovou_pct: pct(ren, g.length), rematricula_pct: pct(rem, g.length), nao_voltou_pct: pct(nv, g.length), voltou_pct: pct(ren + rem, g.length) });
+    }
+    return out;
+  };
+
+  dash.calc('resumo', {
+    title: 'Resumo dos desfechos',
+    description: 'Contagem e participação de cada desfecho entre os contratos que já têm desfecho.',
+    inputs: ['contratos_encerrados'],
+    fn: (contratos) => {
+      const d = contratos.filter((r) => r.desfecho !== 'Em aberto');
+      const c = (x) => d.filter((r) => r.desfecho === x).length;
+      const p = (a) => (d.length ? Math.round((a / d.length) * 100) : null);
+      return [{ decididos: d.length, em_aberto: contratos.length - d.length, renovou: c('Renovou no prazo'), renovou_pct: p(c('Renovou no prazo')), rematricula: c('Rematrícula'), rematricula_pct: p(c('Rematrícula')), nao_voltou: c('Não voltou'), nao_voltou_pct: p(c('Não voltou')) }];
+    },
+  });
+
+  dash.calc('por_frequencia', {
+    title: 'Desfecho por frequência',
+    description: 'Contratos com desfecho, por faixa de frequência na catraca (Kids fora).',
+    inputs: ['contratos_encerrados'],
+    fn: (contratos) => agrupa(contratos.filter((r) => r.desfecho !== 'Em aberto'), 'faixa_frequencia', ['Sem registro na catraca', 'Menos de 1,5x por semana', '1,5 a 3x por semana', '3x ou mais por semana'], 'faixa').map((r) => r),
+  });
+
+  dash.calc('frequentes', {
+    title: 'Alunos que vinham 1,5x por semana ou mais',
+    description: 'Quantos dos contratos com frequência de 1,5x por semana ou mais voltaram (no prazo ou depois).',
+    inputs: ['contratos_encerrados'],
+    fn: (contratos) => {
+      const g = contratos.filter((r) => r.desfecho !== 'Em aberto' && (r.faixa_frequencia === '1,5 a 3x por semana' || r.faixa_frequencia === '3x ou mais por semana'));
+      const ren = g.filter((r) => r.desfecho === 'Renovou no prazo').length;
+      const vol = g.filter((r) => r.desfecho !== 'Não voltou').length;
+      return [{ contratos: g.length, renovou_pct: g.length ? Math.round((ren / g.length) * 100) : null, voltou_pct: g.length ? Math.round((vol / g.length) * 100) : null }];
+    },
+  });
+
+  dash.calc('contato_frequentes', {
+    title: 'Desfecho pela data do primeiro contato',
+    description: 'Só contratos de alunos com registro na catraca (Kids fora), pela antecedência do primeiro contato de renovação.',
+    inputs: ['contratos_encerrados'],
+    fn: (contratos) => agrupa(contratos.filter((r) => r.desfecho !== 'Em aberto' && r.checkins > 0 && !String(r.faixa_frequencia).startsWith('Kids')), 'janela_contato', ['10 dias ou mais antes', '4 a 9 dias antes', '3 dias antes ou depois', 'Sem contato registrado'], 'janela'),
+  });
+
+  dash.calc('por_coletiva', {
+    title: 'Desfecho por aula coletiva',
+    description: 'Contratos com desfecho, separados por ter feito ou não ao menos uma aula coletiva.',
+    inputs: ['contratos_encerrados'],
+    fn: (contratos) => agrupa(contratos.filter((r) => r.desfecho !== 'Em aberto'), 'fez_coletiva', ['Sim', 'Não'], 'coletiva'),
+  });
+
+  dash.calc('risco_resumo', {
+    title: 'Alunos a vencer por risco',
+    description: 'Quantos alunos com vencimento até 29/11 estão em cada faixa de risco.',
+    inputs: ['a_vencer'],
+    fn: (alunos) => ['Alto', 'Médio', 'Baixo', 'Kids'].map((risco) => ({ risco, alunos: alunos.filter((a) => a.risco === risco).length })).filter((r) => r.alunos > 0),
+  });
+
+  window.rvFiltro = '';
+  document.querySelectorAll('#filtro-risco').forEach((sel) => {
+    sel.addEventListener('change', () => { window.rvFiltro = sel.value; dash.draw('tabela-acao'); });
+  });
+</script>
+
+<script>
+  const fmtData = (s) => { if (!s) return '—'; const [y, m, d] = s.split('-'); return `${d}/${m}`; };
+  const valor = (id, campo, onde, sufixo = '') => (el) => {
+    const s = dash.data(id);
+    if (s.status !== 'ok' || !s.data || !s.data.length) { el.textContent = '—'; return; }
+    const row = onde ? s.data.find((r) => String(r[onde[0]]) === onde[1]) : s.data[0];
+    el.textContent = row && row[campo] != null ? `${row[campo]}${sufixo}` : '—';
+  };
+  dash.draw('lede-total', valor('resumo', 'decididos'));
+  dash.draw('lede-renovou', valor('resumo', 'renovou'));
+  dash.draw('lede-zero', valor('por_frequencia', 'contratos', ['faixa', 'Sem registro na catraca']));
+  dash.draw('lede-freq', valor('frequentes', 'voltou_pct', null, '%'));
+  dash.draw('t-total', valor('resumo', 'decididos'));
+  dash.draw('t-aberto', valor('resumo', 'em_aberto'));
+  dash.draw('t-ren', valor('resumo', 'renovou_pct', null, '%'));
+  dash.draw('t-ren-n', valor('resumo', 'renovou'));
+  dash.draw('t-rem', valor('resumo', 'rematricula_pct', null, '%'));
+  dash.draw('t-rem-n', valor('resumo', 'rematricula'));
+  dash.draw('t-nv', valor('resumo', 'nao_voltou_pct', null, '%'));
+  dash.draw('t-nv-n', valor('resumo', 'nao_voltou'));
+  dash.draw('f1-n', valor('por_frequencia', 'contratos', ['faixa', 'Sem registro na catraca']));
+  dash.draw('f2-cedo', valor('contato_frequentes', 'renovou_pct', ['janela', '10 dias ou mais antes'], '%'));
+  dash.draw('f2-tarde', valor('contato_frequentes', 'renovou_pct', ['janela', '3 dias antes ou depois'], '%'));
+  dash.draw('f3-sim', valor('por_coletiva', 'voltou_pct', ['coletiva', 'Sim'], '%'));
+  dash.draw('f3-nao', valor('por_coletiva', 'voltou_pct', ['coletiva', 'Não'], '%'));
+
+  const barras = (id, chave, rotulo) => (el) => {
+    const s = dash.data(id);
+    if (s.status !== 'ok' || !Array.isArray(s.data)) { el.textContent = s.status === 'error' ? 'Falha ao carregar' : '—'; return; }
+    const rows = s.data;
+    el.replaceChildren();
+    const W = Math.max(el.clientWidth, 280);
+    const labelW = Math.min(170, W * 0.42);
+    const rowH = 30, gap = 14, top = 4;
+    const H = top + rows.length * (rowH + gap);
+    const x = d3.scaleLinear().domain([0, 1]).range([0, W - labelW - 44]);
+    const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
+      .attr('aria-label', rotulo + ': ' + rows.map((r) => `${r[chave]}, ${r.contratos} contratos, ${r.renovou_pct}% renovaram no prazo, ${r.nao_voltou_pct}% não voltaram`).join('; '));
+    const tip = d3.select(el).append('div').attr('class', 'rv-tip').attr('hidden', '');
+    const segs = [['renovou', 'var(--color-ok)', 'Renovou no prazo'], ['rematricula', 'var(--color-warn)', 'Rematrícula'], ['nao_voltou', 'var(--color-bad)', 'Não voltou']];
+    rows.forEach((r, i) => {
+      const y = top + i * (rowH + gap);
+      const g = svg.append('g');
+      const lines = String(r[chave]).length > 22 ? [String(r[chave]).slice(0, String(r[chave]).lastIndexOf(' ', 22)), String(r[chave]).slice(String(r[chave]).lastIndexOf(' ', 22) + 1)] : [String(r[chave])];
+      lines.forEach((t, j) => g.append('text').attr('class', 'rv-lbl').attr('x', 0).attr('y', y + rowH / 2 + 4 + (j - (lines.length - 1) / 2) * 15).text(t));
+      let acc = 0;
+      segs.forEach(([campo, cor, nome]) => {
+        const v = r[campo] / r.contratos;
+        if (!v) return;
+        const w = x(v);
+        g.append('rect').attr('x', labelW + x(acc)).attr('y', y).attr('width', Math.max(w - 1, 1)).attr('height', rowH).attr('rx', 3).style('fill', cor)
+          .on('pointermove', (ev) => {
+            const [mx, my] = d3.pointer(ev, el);
+            tip.attr('hidden', null).text(`${r[chave]} · ${nome}: ${r[campo]} de ${r.contratos} (${Math.round(v * 100)}%)`)
+              .style('left', Math.min(mx + 12, el.clientWidth - 220) + 'px').style('top', (my - 34) + 'px');
+          })
+          .on('pointerleave', () => tip.attr('hidden', ''));
+        if (w > 30) g.append('text').attr('class', 'rv-seg-txt').attr('x', labelW + x(acc) + w / 2).attr('y', y + rowH / 2 + 4).attr('text-anchor', 'middle').text(Math.round(v * 100) + '%');
+        acc += v;
+      });
+      g.append('text').attr('class', 'rv-n').attr('x', W).attr('y', y + rowH / 2 + 4).attr('text-anchor', 'end').text('n=' + r.contratos);
+    });
+  };
+  dash.draw('graf-freq', barras('por_frequencia', 'faixa', 'Desfecho por frequência'));
+  dash.draw('graf-contato', barras('contato_frequentes', 'janela', 'Desfecho pela data do primeiro contato'));
+
+  dash.draw('contagem-risco', (el) => {
+    const s = dash.data('risco_resumo');
+    el.replaceChildren();
+    if (s.status !== 'ok') { el.textContent = '—'; return; }
+    s.data.forEach((r) => {
+      const p = document.createElement('span');
+      p.className = 'rv-pill'; p.dataset.level = r.risco;
+      p.textContent = `${r.risco}: ${r.alunos}`;
+      el.append(p);
+    });
+  });
+
+  dash.draw('tabela-acao', (tb) => {
+    const s = dash.data('a_vencer');
+    tb.replaceChildren();
+    if (s.status !== 'ok') return;
+    const f = window.rvFiltro || '';
+    s.data.filter((r) => !f || r.risco === f).forEach((r) => {
+      const tr = document.createElement('tr');
+      const cel = (t, cls) => { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = t; tr.append(td); return td; };
+      cel(r.aluno); cel(fmtData(r.vencimento), 'n'); cel(r.plano); cel(r.consultor); cel(String(r.checkins), 'n'); cel(fmtData(r.ultimo_checkin), 'n');
+      const td = cel(''); const p = document.createElement('span'); p.className = 'rv-pill'; p.dataset.level = r.risco; p.textContent = r.risco; td.append(p);
+      cel(r.acao_sugerida, 'wide');
+      tb.append(tr);
+    });
+  });
+
+  dash.draw('tabela-fichas', (tb) => {
+    const s = dash.data('contratos_encerrados');
+    tb.replaceChildren();
+    if (s.status !== 'ok') return;
+    s.data.forEach((r) => {
+      const tr = document.createElement('tr');
+      const cel = (t, cls) => { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = t; tr.append(td); return td; };
+      cel(r.contrato, 'n'); cel(r.plano); cel(fmtData(r.vencimento), 'n'); cel(String(r.freq_semana).replace('.', ','), 'n'); cel(String(r.aulas_coletivas), 'n'); cel(String(r.contatos_registrados), 'n');
+      cel(r.dias_antes_do_vencimento == null ? '—' : String(r.dias_antes_do_vencimento), 'n');
+      const td = cel(''); const p = document.createElement('span'); p.className = 'rv-pill'; p.dataset.level = r.desfecho; p.textContent = r.desfecho; td.append(p);
+      cel(r.observacao, 'wide');
+      tb.append(tr);
+    });
+  });
+</script>
