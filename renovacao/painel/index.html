@@ -58,6 +58,9 @@
   .rv-guia { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--cds-gap-md); margin: 0; padding: 0; list-style: none; }
   .rv-guia li { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); line-height: 1.5; min-width: 0; }
   .rv-guia strong { display: block; margin-bottom: 4px; }
+  .rv-nav { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); }
+  .rv-nav a { color: var(--color-fg); text-decoration: none; font-size: var(--cds-font-size-caption); padding: 5px 12px; border-radius: 999px; border: 1px solid var(--color-border-line); background: var(--color-panel); }
+  .rv-nav a:hover, .rv-nav a:focus-visible { border-color: var(--color-fg); }
   .rv-copy { margin-top: 6px; font: inherit; font-size: var(--cds-font-size-caption); padding: 3px 10px; border-radius: var(--cds-radius); border: 1px solid var(--color-border-line); background: var(--color-panel); color: var(--color-fg); cursor: pointer; }
   .rv-copy:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
   .rv-novo { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: flex; flex-direction: column; gap: 6px; min-width: 0; }
@@ -76,9 +79,19 @@
     <p class="rv-lede">Dos <span class="rv-num" data-draw="lede-total" data-source="resumo" data-field="decididos" data-row="0">—</span> contratos que venceram de 1 a 18 de novembro, <span class="rv-num" data-draw="lede-renovou" data-source="resumo" data-field="renovou" data-row="0">—</span> renovaram no prazo. Nenhum dos <span class="rv-num" data-draw="lede-zero" data-source="por_frequencia" data-field="contratos" data-where="faixa=Sem registro na catraca">—</span> alunos sem registro na catraca voltou. Entre quem vinha 1,5 vez por semana ou mais, <span class="rv-num" data-draw="lede-freq" data-source="frequentes" data-field="voltou_pct" data-row="0">—</span> voltaram.</p>
     <p class="rv-sub">Piloto com os contratos de prazo fixo que venceram em novembro de 2026. Renovou = novo contrato até a data de vencimento. Rematrícula = voltou depois do vencimento.</p>
   </header>
+  <nav class="rv-nav" aria-label="Seções do painel">
+    <a href="#projecao">Projeção</a><a href="#tecnica">Técnica · Luisa</a><a href="#comercial">Comercial · Maria Luiza</a><a href="#como-falar">Como falar</a><a href="#frequencia">O que explica a renovação</a><a href="#novos">Alunos novos</a>
+  </nav>
 
   <section class="rv-section" id="projecao">
-    <h2>Projeção até 31 de março de 2027</h2>
+    <h2>Projeção de renovação até 31 de março de 2027</h2>
+    <p class="rv-muted">Calculada com o comportamento de hoje de cada aluno: frequência na catraca, dias sem vir, tempo de casa, família, idade, pagamento e NPS. Muda toda segunda-feira conforme o aluno vem ou some.</p>
+    <div class="rv-tiles">
+      <div class="rv-tile"><span class="rv-tile-label">Contratos que vencem</span><span class="rv-tile-value" data-draw="pt-total" data-source="projecao_total" data-field="contratos" data-row="0">—</span><span class="rv-tile-note">de hoje até 31/03/2027</span></div>
+      <div class="rv-tile" data-tone="ok"><span class="rv-tile-label">Renovações previstas</span><span class="rv-tile-value" data-draw="pt-esp" data-source="projecao_total" data-field="renovacoes_esperadas" data-row="0">—</span><span class="rv-tile-note"><span data-draw="pt-pct" data-source="projecao_total" data-field="taxa_prevista" data-row="0">—</span> dos contratos</span></div>
+      <div class="rv-tile" data-tone="bad"><span class="rv-tile-label">Contratos em risco</span><span class="rv-tile-value" data-draw="pt-risco" data-source="projecao_total" data-field="em_risco" data-row="0">—</span><span class="rv-tile-note">diferença entre o que vence e o previsto</span></div>
+      <div class="rv-tile" data-tone="warn"><span class="rv-tile-label">Alunos com chance baixa</span><span class="rv-tile-value" data-draw="pt-baixa" data-source="projecao_total" data-field="chance_baixa" data-row="0">—</span><span class="rv-tile-note">onde a ação muda o resultado</span></div>
+    </div>
     <p>Até 31/03/2027 vencem <span class="rv-num" data-draw="p-total" data-source="projecao_total" data-field="contratos" data-row="0">—</span> contratos. Pela frequência de hoje, a projeção é de <span class="rv-num" data-draw="p-esperadas" data-source="projecao_total" data-field="renovacoes_esperadas" data-row="0">—</span> renovações. Os <span class="rv-num" data-draw="p-baixa" data-source="projecao_total" data-field="chance_baixa" data-row="0">—</span> alunos com chance baixa são onde a ação muda o resultado.</p>
     <p class="rv-muted">A chance de cada aluno é recalculada toda segunda-feira com a frequência da semana. Barras: renovações esperadas e contratos em risco por mês de vencimento.</p>
     <div class="rv-legend" aria-hidden="true"><span><i class="rv-sw-ok"></i>Renovações esperadas</span><span><i class="rv-sw-bad"></i>Em risco</span></div>
@@ -338,7 +351,7 @@
     title: 'Projeção: totais dos próximos 4 meses',
     description: 'Contratos que vencem, soma das chances de renovar e quantos estão com chance baixa.',
     inputs: ['projecao'],
-    fn: (alunos) => [{ contratos: alunos.length, renovacoes_esperadas: Math.round(alunos.reduce((s, a) => s + a.chance_renovar / 100, 0)), chance_baixa: alunos.filter((a) => a.faixa_chance === 'Baixa').length }],
+    fn: (alunos) => { const esp = Math.round(alunos.reduce((s, a) => s + a.chance_renovar / 100, 0)); return [{ contratos: alunos.length, renovacoes_esperadas: esp, em_risco: alunos.length - esp, taxa_prevista: alunos.length ? Math.round((esp / alunos.length) * 100) + '%' : '—', chance_baixa: alunos.filter((a) => a.faixa_chance === 'Baixa').length }]; },
   });
 
   dash.calc('projecao_mes', {
@@ -513,6 +526,11 @@
   dash.draw('graf-contato', barras('contato_frequentes', 'janela', 'Desfecho pela data do primeiro contato'));
 
   dash.draw('p-total', valor('projecao_total', 'contratos'));
+  dash.draw('pt-total', valor('projecao_total', 'contratos'));
+  dash.draw('pt-esp', valor('projecao_total', 'renovacoes_esperadas'));
+  dash.draw('pt-pct', valor('projecao_total', 'taxa_prevista'));
+  dash.draw('pt-risco', valor('projecao_total', 'em_risco'));
+  dash.draw('pt-baixa', valor('projecao_total', 'chance_baixa'));
   dash.draw('p-esperadas', valor('projecao_total', 'renovacoes_esperadas'));
   dash.draw('p-baixa', valor('projecao_total', 'chance_baixa'));
   dash.draw('n-total', valor('novos_resumo', 'alunos'));
