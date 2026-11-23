@@ -8,7 +8,7 @@ from collections import Counter
 
 BASE = pathlib.Path(__file__).resolve().parent.parent
 HOJE = dt.date.today()
-CORTE_CATRACA = dt.date(2026, 11, 12) if HOJE < dt.date(2026, 11, 26) else HOJE
+FALHA_INI, FALHA_DIAS = dt.date(2026, 11, 13), 5  # catraca sem registro de 13 a 17/11/2026
 N = []
 for f in sorted(glob.glob(str(BASE / "privado/novos_p*.json"))):
     N += json.load(open(f, encoding="utf-8"))["members"]
@@ -23,12 +23,13 @@ def tipo_plano(p):
 
 def comportamento(m):
     j = dt.date.fromisoformat(m["joined_at"][:10])
-    if (CORTE_CATRACA - j).days < 14:
+    if (HOJE - j).days < 14:
         return "Entrou há menos de 14 dias"
     u = m.get("last_checkin_at")
     if not u:
         return "Nunca passou na catraca"
-    ds = (CORTE_CATRACA - dt.date.fromisoformat(u[:10])).days
+    ult = dt.date.fromisoformat(u[:10])
+    ds = (HOJE - ult).days - (FALHA_DIAS if ult < FALHA_INI else 0)
     return "Ativo (veio na última semana)" if ds <= 7 else ("Esfriando (8 a 14 dias sem vir)" if ds <= 14 else "Sumiu (mais de 14 dias sem vir)")
 
 def duracao(m):

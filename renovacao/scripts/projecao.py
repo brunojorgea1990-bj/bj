@@ -16,8 +16,15 @@ from collections import defaultdict
 
 BASE = pathlib.Path(__file__).resolve().parent.parent
 HOJE = dt.date.today()
-# A catraca falhou de 13 a 17/11/2026: ate os dados voltarem ao normal, conta a ultima ida a partir de 12/11.
-CORTE_CATRACA = min(HOJE, dt.date(2026, 11, 12)) if HOJE < dt.date(2026, 11, 26) else HOJE
+# A catraca falhou de 13 a 17/11/2026 (5 dias sem registro): quem tem a ultima ida antes da falha
+# nao e penalizado por esses dias. A catraca voltou a registrar em 18/11.
+FALHA_INI, FALHA_DIAS = dt.date(2026, 11, 13), 5
+
+def dias_sem_vir(ult):
+    if not ult:
+        return None
+    dias = (HOJE - ult).days
+    return max(0, dias - FALHA_DIAS) if ult < FALHA_INI else max(0, dias)
 TECNICA, COMERCIAL = "Luisa (coord. técnica)", "Maria Luiza (coord. comercial)"
 
 def carrega(padrao, chave):
@@ -74,7 +81,7 @@ for mid, m in vencer.items():
     professor = ass.get("professor")
     professor = professor.split(" ")[0].title() if professor and professor.upper() != "CONSULTORIA" else None
     ult = d(m.get("last_checkin_at"))
-    dias_sem = (CORTE_CATRACA - ult).days if ult else None
+    dias_sem = dias_sem_vir(ult)
     entrada = d(m.get("joined_at"))
     casa = (fim - entrada).days / 365.25 if entrada else None
     nasc = d(c.get("birth_date"))

@@ -65,7 +65,7 @@ def perfil_campos(mid, fim, kids):
         "bairro": bairro,
         "treina_com_familia": "Sim" if x.get("familia") == "S" else "Não",
         "migrou_para_convenio": "Sim" if x.get("treina_por_convenio_apos_vencer") == "S" else "Não",
-        "rosto_cadastrado": "Sim" if p["facial_cadastrado"] == "S" else "Não",
+        "rosto_cadastrado": ("Sim" if p["facial_cadastrado"] == "S" else "Não") if p["facial_cadastrado"] else "Não levantado",
     }
 
 encerrados = []
@@ -85,10 +85,11 @@ for i, r in enumerate(csv.DictReader(open(BASE / "dados/fichas_2026-11.csv", enc
         "faixa_frequencia": faixa(ck, fr, kids),
         "ultimo_checkin": r["ultimo_checkin"] or None,
         "dias_sem_vir_no_vencimento": (fim - ult).days if ult else None,
-        "aulas_coletivas": int(r["aulas_presente"]),
-        "fez_coletiva": "Sim" if int(r["aulas_presente"]) > 0 else "Não",
+        # fichas da rotina semanal podem vir sem aulas/contatos levantados: fica em branco, nao vira zero
+        "aulas_coletivas": int(r["aulas_presente"]) if r["aulas_presente"] else None,
+        "fez_coletiva": ("Sim" if int(r["aulas_presente"]) > 0 else "Não") if r["aulas_presente"] else ("Sim" if r["modalidades"] else "Não levantado"),
         "modalidades": r["modalidades"].replace(";", ", ") or None,
-        "contatos_registrados": int(r["notas_contato"]) + int(r["ligacoes"]),
+        "contatos_registrados": int(r["notas_contato"]) + int(r["ligacoes"]) if r["notas_contato"] else None,
         "primeiro_contato": r["primeiro_contato"] or None,
         "dias_antes_do_vencimento": antec,
         "janela_contato": janela_contato(antec),
