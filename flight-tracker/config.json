@@ -1,0 +1,11 @@
+{
+  "trip": "Maldivas - ida 10/07/2027",
+  "destination": "MLE",
+  "departureDate": "2027-07-10",
+  "origins": ["GRU", "GIG", "BSB", "SSA"],
+  "allowed_hubs": ["LHR", "LGW", "STN", "LCY", "IST", "SAW", "DXB", "DWC"],
+  "allowed_domestic_connections": ["GRU", "GIG", "BSB", "SSA", "CGH", "VCP", "SDU"],
+  "cabinClass": "economy",
+  "adults": 1,
+  "value_usd_per_hour": 10
+}
