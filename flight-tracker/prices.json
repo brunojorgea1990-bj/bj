@@ -53,5 +53,61 @@
       }
     },
     "drops": []
+  },
+  {
+    "checked_at": "2026-11-28T11:48+00:00",
+    "currency": "BRL",
+    "errors": {},
+    "cheapest": {
+      "origin": "GRU",
+      "price": 6521,
+      "duration": "24h 5m",
+      "via": "IST",
+      "airlines": "TK",
+      "flights": "TK 16 GRU 2027-07-10 04:15 -> IST 2027-07-10 22:55 / TK 734 IST 2027-07-11 02:10 -> MLE 2027-07-11 12:20"
+    },
+    "best_value": {
+      "origin": "GRU",
+      "price": 6521,
+      "duration": "24h 5m",
+      "via": "IST",
+      "airlines": "TK",
+      "flights": "TK 16 GRU 2027-07-10 04:15 -> IST 2027-07-10 22:55 / TK 734 IST 2027-07-11 02:10 -> MLE 2027-07-11 12:20"
+    },
+    "per_origin": {
+      "GRU": {
+        "origin": "GRU",
+        "price": 6521,
+        "duration": "24h 5m",
+        "via": "IST",
+        "airlines": "TK",
+        "flights": "TK 16 GRU 2027-07-10 04:15 -> IST 2027-07-10 22:55 / TK 734 IST 2027-07-11 02:10 -> MLE 2027-07-11 12:20"
+      },
+      "GIG": {
+        "origin": "GIG",
+        "price": 7779,
+        "duration": "26h 45m",
+        "via": "GRU-DXB",
+        "airlines": "EK,G3",
+        "flights": "G3 1379 GIG 2027-07-10 20:55 -> GRU 2027-07-10 22:10 / EK 262 GRU 2027-07-11 01:05 -> DXB 2027-07-11 23:00 / EK 656 DXB 2027-07-12 02:30 -> MLE 2027-07-12 07:40"
+      },
+      "BSB": {
+        "origin": "BSB",
+        "price": 7922,
+        "duration": "27h 10m",
+        "via": "GRU-DXB",
+        "airlines": "EK,G3",
+        "flights": "G3 1459 BSB 2027-07-10 20:30 -> GRU 2027-07-10 22:20 / EK 262 GRU 2027-07-11 01:05 -> DXB 2027-07-11 23:00 / EK 656 DXB 2027-07-12 02:30 -> MLE 2027-07-12 07:40"
+      },
+      "SSA": {
+        "origin": "SSA",
+        "price": 8608,
+        "duration": "26h 40m",
+        "via": "GRU-DXB",
+        "airlines": "EK,LA",
+        "flights": "LA 3247 SSA 2027-07-10 21:00 -> GRU 2027-07-10 23:25 / EK 262 GRU 2027-07-11 01:05 -> DXB 2027-07-11 23:00 / EK 656 DXB 2027-07-12 02:30 -> MLE 2027-07-12 07:40"
+      }
+    },
+    "drops": []
   }
 ]

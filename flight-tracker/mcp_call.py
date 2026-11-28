@@ -5,14 +5,15 @@ import json, os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 def _env():
+    import glob
     e = dict(os.environ)
+    e.setdefault("GFM_CURRENCY", "BRL")
+    pk = glob.glob(os.path.expanduser("~/.npm/_npx/*/node_modules/google-flights-mcp"))
+    if pk: e["GFM_PKG_DIR"] = pk[0]
     if e.get("HTTPS_PROXY") or e.get("https_proxy"):
-        import glob
-        pk = glob.glob(os.path.expanduser("~/.npm/_npx/*/node_modules/google-flights-mcp"))
-        if pk: e["GFM_PKG_DIR"] = pk[0]
         e["NODE_USE_ENV_PROXY"] = "1"
         if os.path.exists("/root/.ccr/ca-bundle.crt"): e["NODE_EXTRA_CA_CERTS"] = "/root/.ccr/ca-bundle.crt"
-        e["NODE_OPTIONS"] = (e.get("NODE_OPTIONS", "") + " --require " + os.path.join(HERE, "proxy-preload.cjs")).strip()
+    e["NODE_OPTIONS"] = (e.get("NODE_OPTIONS", "") + " --require " + os.path.join(HERE, "proxy-preload.cjs")).strip()
     return e
 
 def call(tool, args, timeout=180):

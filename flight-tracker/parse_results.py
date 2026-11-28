@@ -5,14 +5,14 @@ import re
 HUBS = {"LHR": "Londres", "LGW": "Londres", "STN": "Londres", "LCY": "Londres",
         "IST": "Istambul", "SAW": "Istambul", "DXB": "Dubai", "DWC": "Dubai"}
 SEG = re.compile(r"^\s+(\S+ \S+): (\w{3}) (\S+ \S+) -> (\w{3}) (\S+ \S+) \((.+?)\)")
-HEAD = re.compile(r"^Flight \d+: \$([\d,]+) \| (.+?) \| (\d+) stop")
+HEAD = re.compile(r"^Flight \d+: (?:R\$|\$)([\d,.]+) \| (.+?) \| (\d+) stop")
 
 def parse(text, origin):
     flights, cur = [], None
     for line in text.splitlines():
         m = HEAD.match(line)
         if m:
-            cur = {"origin": origin, "price": int(m[1].replace(",", "")), "duration": m[2],
+            cur = {"origin": origin, "price": int(re.sub(r"[^\d]", "", m[1])), "duration": m[2],
                    "stops": int(m[3]), "segments": []}
             flights.append(cur); continue
         m = SEG.match(line)

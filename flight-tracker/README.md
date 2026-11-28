@@ -8,4 +8,4 @@ com conexão só em Londres, Istambul ou Dubai (mais trechos domésticos no Bras
 - `prices.json` — histórico de cada verificação.
 
 Rodar: `python3 flight-tracker/track.py` (precisa de acesso a www.google.com e Node/npx).
-Preços em USD, 1 adulto, econômica, só ida.
+Preços em R$ (BRL), 1 adulto, econômica, só ida.
