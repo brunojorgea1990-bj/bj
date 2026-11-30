@@ -12,7 +12,7 @@ bc01d38f-3661-4e45-901d-fecd8f12b069,ENJOY 4.0 LINK,2026-11-14,14,2026-11-12,0,,
 3e5c4ee5-54dc-4326-be3f-36ac48cab28d,ENJOY 4.0 LINK,2026-11-12,0,,0,,4,0,2026-11-03,nao_voltou,,nao respondia; sem nenhuma frequencia registrada
 e2596800-0229-405e-98ce-533616e6db9e,ENJOY 4.0,2026-11-11,18,2026-11-18,7,Burn;Spinning,4,0,2026-11-09,rematricula,2026-11-16,primeiro contato 2 dias antes do vencimento; 5 dias de atraso; desconto 14.3%
 ccac6b29-93dc-4183-8421-03d4ce447d26,ENJOY 4.0 LINK,2026-11-09,25,2026-11-17,0,,3,0,2026-11-03,nao_voltou,,MIGROU PARA WELLHUB: continua treinando via convenio apos vencimento
-fd2197c4-7ea6-4a7d-963a-822acb02f887,FIT HIDRO 3.0,2026-11-17,21,2026-11-11,9,FitDance;Burn;Ritmos,6,0,2026-11-03,em_aberto,,muito ativa em coletivas (3 faltas); disse que renova depois do dia 17
+fd2197c4-7ea6-4a7d-963a-822acb02f887,FIT HIDRO 3.0,2026-11-17,21,2026-11-11,9,FitDance;Burn;Ritmos,6,0,2026-11-03,rematricula,2026-11-23,muito ativa em coletivas (3 faltas); disse que renova depois do dia 17; voltou em 23/11 (6 dias depois do vencimento) com ENJOY 18 meses
 0c41c9cd-808b-4b4a-bc2d-5159efc415f4,ENJOY 4.0,2026-11-08,0,,0,,4,0,2026-11-04,nao_voltou,,nunca respondeu
 39115766-d539-408f-a8fa-eb02d424de46,ENJOY 4.0,2026-11-06,0,,0,,4,0,2026-11-04,nao_voltou,,plano familiar (filha); negociando com responsavel apos vencimento
 ffdac4a5-1cbf-4759-b2d9-67147ce3f2c6,ENJOY 4.0,2026-11-06,1,2026-10-03,0,,4,0,2026-11-04,nao_voltou,,plano familiar (com a filha); nao vinha desde inicio de outubro
@@ -41,3 +41,24 @@ c0950876-7cbf-4059-8fc1-3ea8f1a783e3,ENJOY 4.0,2026-11-20,8,2026-11-05,,,,,,em_a
 81552e93-65a1-438b-810c-8d070c306ce1,ENJOY 4.0 LINK,2026-11-22,29,2026-11-18,,,,,,em_aberto,,muito frequente (29 idas) e ainda assim venceu sem renovar; prioridade de contato para não virar rematrícula
 0f3ef8e1-9bb1-46ff-9abf-156818041adc,ENJOY 4.0 LINK,2026-11-22,0,,,,,,,em_aberto,,nunca passou na catraca; venceu sem renovar
 fa712819-43a9-4b39-9468-6abade99f57a,ENJOY 4.0,2026-11-22,17,2026-11-10,,Pilates,,,,em_aberto,,frequente (17 idas; Pilates) e venceu sem renovar; prioridade de contato
+cbb2478e-2a84-4363-b366-f32d8b801cee,FIT HIDRO 3.0 LINK,2026-11-27,24,2026-11-10,,,,,,renovou,2026-11-28,renovou por renovação agendada; ENJOY 18 meses
+6625a72c-256c-445b-b48c-efdc2e32e9f1,KIDS - NATAÇÃO 2X,2026-11-25,14,2026-11-10,,,,,,renovou,2026-11-26,Kids; renovação agendada; KIDS NATAÇÃO 12 meses
+b5c430ff-1c6e-4fe2-9538-56f2685c843e,ENJOY 4.0,2026-11-23,10,2026-11-11,,,,,,renovou,2026-11-24,renovação agendada para ENJOY 18 meses (venceu 23/11, ativou 24/11)
+0aa2e263-df53-4bf8-8e63-3cadbeac3bce,ENJOY 4.0 LINK,2026-11-29,9,2026-11-09,,,,,,renovou,2026-11-30,renovação agendada; ENJOY BASIC 18 meses
+c8bd277b-67c3-499f-8495-9321821a6035,ENJOY 4.0,2026-11-29,19,2026-11-12,,,,,,renovou,2026-11-30,renovação agendada; ENJOY 18 meses
+72177ca9-c4d0-4d52-b61c-f78ff6a3f092,FIT HIDRO 3.0,2026-11-27,23,2026-11-12,,,,,,renovou,2026-11-28,60+; renovação agendada; FIT HIDRO 18 meses
+78eb3697-b97a-4c6a-9ca8-a8aef4370507,ENJOY 4.0,2026-11-24,26,2026-11-12,,,,,,renovou,2026-11-25,família; renovação agendada; ENJOY 18 meses
+078d9c72-92f0-4eb1-8eab-e465f56176dd,ENJOY 4.0,2026-11-27,0,,,,,,,em_aberto,,nunca passou na catraca (Sumido); rever se vira rematrícula
+16edbe81-89c0-4e7f-9b8b-187ad47645b3,FIT ONE STUDENT,2026-11-29,0,,,,,,,em_aberto,,plano Student; nunca passou na catraca (Sumido); rever se vira rematrícula
+4b49940e-90f7-4a6f-b4a7-eab600f69bde,FIT HIDRO 3.0,2026-11-24,2,2026-10-13,,,,,,em_aberto,,sumida desde 13/10; rever se vira rematrícula
+b51df97a-c6a7-4e0e-98ac-2b211a2bd156,ENJOY 4.0,2026-11-25,0,,,,,,,em_aberto,,nunca passou na catraca (Sumido); rever se vira rematrícula
+d17707d8-db62-4daf-bc47-73831dea6f9b,ENJOY 4.0,2026-11-25,2,2026-10-07,,,,,,em_aberto,,sumida desde 07/10; rever se vira rematrícula
+19a1785a-4735-45aa-89a5-6ee00216a5b4,ENJOY 4.0 - Mensal,2026-11-24,3,2026-10-16,,,,,,em_aberto,,plano mensal; sumida desde 16/10; rever se vira rematrícula
+9f43036e-aee8-4a5f-b56c-e9ff0824526e,ENJOY 4.0 LINK,2026-11-27,0,,,,,,,em_aberto,,nunca passou na catraca (Sumido); rever se vira rematrícula
+67031f75-90d0-4b61-9972-856468829578,ENJOY 4.0 LINK,2026-11-25,7,2026-10-30,,,,,,em_aberto,,sumida desde 30/10; rever se vira rematrícula
+c49a93ce-2d14-43d9-adf0-1a6efb418a29,ENJOY 4.0 - Mensal,2026-11-28,27,2026-11-12,,,,,,em_aberto,,plano mensal; vinha com frequência (27 idas) e não renovou; rever se vira rematrícula
+17bd94e6-509a-4bb7-82ce-93487100309a,ENJOY 4.0,2026-11-27,8,2026-11-12,,,,,,em_aberto,,frequente (projeção Fiel) e venceu sem renovar; rever se vira rematrícula
+d5a334ad-9c0d-4f33-a50b-a0719f743e32,ENJOY 4.0,2026-11-27,6,2026-11-12,,,,,,em_aberto,,família; vinha treinando e venceu sem renovar; rever se vira rematrícula
+e05b37bc-8888-43fa-b96b-b0667e808674,ENJOY 4.0 LINK,2026-11-23,25,2026-11-10,,,,,,em_aberto,,muito frequente (25 idas; chance projetada 83%) e venceu sem renovar; rever se vira rematrícula
+a17115b5-8c79-4bf2-a2a4-d86ada79598d,ENJOY 4.0,2026-11-27,17,2026-11-18,,,,,,em_aberto,,60+; frequente (17 idas) e venceu sem renovar; rever se vira rematrícula
+b6d1dd12-24d1-4296-873c-0b096e02cd0f,ENJOY 4.0,2026-11-28,7,2026-11-12,,,,,,em_aberto,,família; venceu sem renovar; rever se vira rematrícula

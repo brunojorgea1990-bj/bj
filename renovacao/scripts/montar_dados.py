@@ -56,12 +56,12 @@ def faixa_idade(anos):
 
 def perfil_campos(mid, fim, kids):
     p, x = perfil[mid], extras.get(mid[:8], {})
-    casa = (fim - d(p["desde"])).days / 365.25
-    idade = (fim - d(p["nascimento"])).days / 365.25
+    casa = (fim - d(p["desde"])).days / 365.25 if p["desde"] else None
+    idade = (fim - d(p["nascimento"])).days / 365.25 if p["nascimento"] else None
     bairro = p["bairro"].title() if p["bairro"] in ("CRUZEIRO NOVO", "SETOR SUDOESTE") else "Outros bairros"
     return {
-        "tempo_de_casa": faixa_casa(casa),
-        "faixa_idade": "Kids" if kids else faixa_idade(idade),
+        "tempo_de_casa": faixa_casa(casa) if casa is not None else "Não informado",
+        "faixa_idade": "Kids" if kids else (faixa_idade(idade) if idade is not None else "Não informado"),
         "bairro": bairro,
         "treina_com_familia": "Sim" if x.get("familia") == "S" else "Não",
         "migrou_para_convenio": "Sim" if x.get("treina_por_convenio_apos_vencer") == "S" else "Não",
