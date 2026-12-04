@@ -21,6 +21,8 @@ HOJE = dt.date(2026, 11, 19)
 d = lambda s: dt.date.fromisoformat(s) if s else None
 
 def freq_semana(checkins, fim):
+    if checkins is None:
+        return None
     fim_util = min(fim, CORTE_CATRACA)
     semanas = max((fim_util - INICIO).days / 7, 1)
     return round(checkins / semanas, 2)
@@ -28,6 +30,8 @@ def freq_semana(checkins, fim):
 def faixa(checkins, freq, kids):
     if kids:
         return "Kids (catraca não mede)"
+    if checkins is None:
+        return "Não levantado"
     if checkins == 0:
         return "Sem registro na catraca"
     if freq < 1.5:
@@ -71,7 +75,7 @@ def perfil_campos(mid, fim, kids):
 encerrados = []
 for i, r in enumerate(csv.DictReader(open(BASE / "dados/fichas_2026-11.csv", encoding="utf-8")), 1):
     fim, kids = d(r["fim"]), "KIDS" in r["plano"]
-    ck = int(r["checkins_desde_out"])
+    ck = int(r["checkins_desde_out"]) if r["checkins_desde_out"] else None
     fr = freq_semana(ck, fim)
     pc = d(r["primeiro_contato"])
     antec = (fim - pc).days if pc else None

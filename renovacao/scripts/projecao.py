@@ -4,6 +4,7 @@ Entradas (pasta privado/, fora do git, exportadas do OctaGym):
   vencer_p*.json  -> list_members com contrato vencendo na janela (ultima ida, entrada, nascimento, endereco, plano)
   exp_p*.json     -> list_expiring_memberships (consultor e professor responsaveis, vencimento e preco)
   risco_*.json    -> list_at_risk_members (check-ins em 14 dias, tendencia, risco de pagamento, NPS)
+  agendados_p*.json -> list_members com membership_statuses=["scheduled"] (renovacao ja feita e agendada)
 Saida: saida/projecao.json no formato {rows, meta} para o painel.
 
 A nota e uma regra simples calibrada no piloto de novembro/2026 (34 contratos):
@@ -36,6 +37,8 @@ def carrega(padrao, chave):
 vencer = {m["id"]: m for m in carrega("vencer_p*.json", "members")}
 exp = {m["member_profile_id"]: m for m in carrega("exp_p*.json", "memberships")}
 risco = {m["member_profile_id"]: m for m in carrega("risco_*.json", "members")}
+# renovacao ja agendada (list_members com membership_statuses=scheduled): o aluno ja renovou antes do vencimento
+agendados = {m["id"]: (m.get("active_membership") or {}) for m in carrega("agendados_p*.json", "members")}
 d = lambda s: dt.date.fromisoformat(s[:10]) if s else None
 
 # familia: mesmo CEP e mesmo ultimo sobrenome entre os alunos da janela
@@ -153,6 +156,13 @@ for mid, m in vencer.items():
     else:
         fase = "Cuidar (mais de 60 dias)"
 
+    ag = agendados.get(mid)
+    if ag is not None:
+        ini = d(ag.get("start_date"))
+        p, fase, dono = 1.0, "Já renovou", "Ninguém (já renovou)"
+        acao = (f"Renovação já agendada ({(ag.get('plan') or {}).get('name') or 'novo plano'}"
+                + (f", começa em {ini.strftime('%d/%m')}" if ini else "") + "). Não cobrar; só confirmar o pagamento e agradecer.")
+
     nome = primeiro_nome(c.get("full_name"))
     au = AULAS.get(mid, {})
     seq = sequencia(perfil, {
@@ -163,19 +173,20 @@ for mid, m in vencer.items():
     rows.append({
         "_id": mid, "aluno": nome, "plano": plano, "vencimento": fim.isoformat(), "mes_vencimento": fim.strftime("%Y-%m"),
         "dias_para_vencer": dias_venc, "fase": fase,
-        "chance_renovar": round(p * 100), "faixa_chance": "Alta" if p >= 0.65 else ("Média" if p >= 0.35 else "Baixa"),
+        "chance_renovar": round(p * 100), "faixa_chance": "Já renovou" if ag is not None else ("Alta" if p >= 0.65 else ("Média" if p >= 0.35 else "Baixa")),
         "perfil": perfil, "dono": dono, "consultor": consultor, "professor": professor or "Sem professor definido",
         "dias_sem_vir": dias_sem, "checkins_14d": ck14,
         "tempo_de_casa_anos": round(casa, 1) if casa is not None else None,
         "familia_na_academia": "Sim" if fam else "Não",
         "mensalidade": round((e.get("price_cents") or 0) / 100, 2),
         "acao": acao, "aula_favorita": au.get("aula"),
+        **({f"toque{i}{k}": None for i in (1, 2, 3) for k in ("_quando", "")} if ag is not None else {
         "toque1_quando": seq[0]["quando"], "toque1": seq[0]["texto"],
         "toque2_quando": seq[1]["quando"], "toque2": seq[1]["texto"],
-        "toque3_quando": seq[2]["quando"], "toque3": seq[2]["texto"],
+        "toque3_quando": seq[2]["quando"], "toque3": seq[2]["texto"]}),
     })
 
-ordem = {"Fechar (até 15 dias)": 0, "Preparar (16 a 60 dias)": 1, "Cuidar (mais de 60 dias)": 2}
+ordem = {"Fechar (até 15 dias)": 0, "Preparar (16 a 60 dias)": 1, "Cuidar (mais de 60 dias)": 2, "Já renovou": 3}
 rows.sort(key=lambda x: (ordem[x["fase"]], x["chance_renovar"], x["vencimento"]))
 codigo = pathlib.Path(__file__).read_text(encoding="utf-8")
 codigo_msg = (pathlib.Path(__file__).resolve().parent / "mensagens.py").read_text(encoding="utf-8")
