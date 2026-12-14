@@ -56,15 +56,15 @@ d17707d8-db62-4daf-bc47-73831dea6f9b,ENJOY 4.0,2026-11-25,2,2026-10-07,,,,,,em_a
 19a1785a-4735-45aa-89a5-6ee00216a5b4,ENJOY 4.0 - Mensal,2026-11-24,3,2026-10-16,,,,,,em_aberto,,plano mensal; sumida desde 16/10; rever se vira rematrícula
 9f43036e-aee8-4a5f-b56c-e9ff0824526e,ENJOY 4.0 LINK,2026-11-27,0,,,,,,,em_aberto,,nunca passou na catraca (Sumido); rever se vira rematrícula
 67031f75-90d0-4b61-9972-856468829578,ENJOY 4.0 LINK,2026-11-25,7,2026-10-30,,,,,,em_aberto,,sumida desde 30/10; rever se vira rematrícula
-c49a93ce-2d14-43d9-adf0-1a6efb418a29,ENJOY 4.0 - Mensal,2026-11-28,27,2026-11-12,,,,,,em_aberto,,plano mensal; vinha com frequência (27 idas) e não renovou; rever se vira rematrícula
+c49a93ce-2d14-43d9-adf0-1a6efb418a29,ENJOY 4.0 - Mensal,2026-11-28,27,2026-11-12,,,,,,rematricula,2026-12-07,plano mensal; vinha com frequência (27 idas) e não renovou; rever se vira rematrícula; rematrícula em 07/12 (Enjoy Mensal; R$359.90; Fabrícia)
 17bd94e6-509a-4bb7-82ce-93487100309a,ENJOY 4.0,2026-11-27,8,2026-11-12,,,,,,em_aberto,,frequente (projeção Fiel) e venceu sem renovar; rever se vira rematrícula
 d5a334ad-9c0d-4f33-a50b-a0719f743e32,ENJOY 4.0,2026-11-27,6,2026-11-12,,,,,,em_aberto,,família; vinha treinando e venceu sem renovar; rever se vira rematrícula
 e05b37bc-8888-43fa-b96b-b0667e808674,ENJOY 4.0 LINK,2026-11-23,25,2026-11-10,,,,,,em_aberto,,muito frequente (25 idas; chance projetada 83%) e venceu sem renovar; rever se vira rematrícula
-a17115b5-8c79-4bf2-a2a4-d86ada79598d,ENJOY 4.0,2026-11-27,17,2026-11-18,,,,,,em_aberto,,60+; frequente (17 idas) e venceu sem renovar; rever se vira rematrícula
+a17115b5-8c79-4bf2-a2a4-d86ada79598d,ENJOY 4.0,2026-11-27,17,2026-11-18,,,,,,rematricula,2026-12-09,60+; frequente (17 idas) e venceu sem renovar; rever se vira rematrícula; rematrícula em 09/12 (Enjoy Basic 18 meses; R$2.878.20; Sandro)
 b6d1dd12-24d1-4296-873c-0b096e02cd0f,ENJOY 4.0,2026-11-28,7,2026-11-12,,,,,,em_aberto,,família; venceu sem renovar; rever se vira rematrícula
 af07b946-a18b-4201-ba4a-38a040211e72,ENJOY 4.0,2026-11-30,,,,,,,,em_aberto,,Sumido; venceu sem renovar; rever se vira rematrícula
 97de22c7-2a4d-4b49-a13e-5602c2ee5c72,ENJOY 4.0 LINK,2026-11-30,,2026-10-02,,,,,,renovou,2026-11-04,renovação agendada em 04/11 (18 meses) e já paga; estava listado como Sumido
-6194f41a-574b-4e3a-8e31-1c5302b0777f,ENJOY 4.0 LINK,2026-12-02,,2026-10-06,,,,,,em_aberto,,Sumido; venceu sem renovar; rever se vira rematrícula
+6194f41a-574b-4e3a-8e31-1c5302b0777f,ENJOY 4.0 LINK,2026-12-02,,2026-10-06,,,,,,rematricula,2026-12-09,Sumido; venceu sem renovar; rever se vira rematrícula; rematrícula em 09/12 (Enjoy 18 meses; R$3.058.20; Fabrícia)
 9792dc3a-b53f-466d-ab2d-eaf6cd5e17b4,FIT HIDRO 3.0,2026-12-02,,,,,,,,em_aberto,,Sumido (Hidro); venceu sem renovar; rever se vira rematrícula
 116a93c6-4358-4bfa-b5a4-f3484db5861b,ENJOY 4.0 LINK,2026-11-30,,2026-11-05,,,,,,renovou,2026-11-05,renovação agendada em 05/11 (18 meses); estava na prioridade da técnica como Sumido sem saber que já tinha renovado
 27225783-9404-456d-ac12-dfc738bf8c50,FIT ONE PRIME 3X 2.0,2026-12-03,,2026-11-11,,,,,,renovou,2026-11-18,renovou 18 meses com cheque; cobrança de R$ 9.718 venceu em 20/11 e segue em aberto até compensar
@@ -78,3 +78,22 @@ e5df1885-e72f-40c9-b92b-5f73ed2da605,ENJOY 4.0,2026-12-04,,,,,,,,em_aberto,,fam�
 5582a50f-f8f0-47e7-bb50-433634863f67,ENJOY 4.0,2026-12-04,,,,,,,,renovou,2026-11-30,renovação paga em 30/11 (Student 18 meses; refeita por erro de valor); Sumido; novo contrato só começa em 27/02/2027
 7b168783-26e1-4601-bf66-fe063f329fe6,FIT HIDRO 3.0,2026-12-06,,,,,,,,renovou,2026-11-04,família; pagou em 04/11 (18 meses; desconto de 30.78%); novo contrato só começa em 14/02/2027
 ebddcfed-8b69-4cd3-ad37-5a6989d869ee,ENJOY 4.0,2026-12-06,,,,,,,,renovou,2026-11-25,renovação agendada e paga em 25/11 (18 meses); ativou em 07/12
+ac771f6c-a105-4dd5-a074-b4d154f95fa4,FIT HIDRO 3.0,2026-12-07,,,,,,,,renovou,2026-11-30,Sênior 60+; renovação criada e paga em 30/11 (Hidro 18 meses; desconto 26.93%; Maria Luiza); ativou em 08/12
+079a2840-9081-4397-8495-47489875b0f1,ENJOY 4.0,2026-12-08,,,,,,,,renovou,2026-11-10,Fiel; renovou em 10/11 (Enjoy 18 meses; Tawane); ativou em 09/12
+2bebd9aa-e848-48ee-bd3a-88fb93e54db3,ENJOY 4.0,2026-12-08,,,,,,,,renovou,2026-11-27,Fiel; renovou em 27/11 (Enjoy 18 meses; Sandro); ativou em 09/12
+9d5070c9-9436-49ca-9f78-d9bc7eecf68d,FIT ONE PRIME 3X,2026-12-12,,,,,,,,renovou,2026-11-30,Sênior 60+; renovou em 30/11 (Prime 3X 18 meses; desconto 14.82%; Tawane); ativou em 13/12
+08ffd8f7-3bac-4cc8-8f0d-cdeac0c82255,ENJOY 4.0,2026-12-12,,,,,,,,renovou,2026-12-08,Sumido; renovou em 08/12 por cheque (Enjoy 18 meses); ativou em 13/12; ATENÇÃO: recebível de R$ 3.058.20 vencido em 13/12 - conferir cheque/cobrança duplicada
+10969117-a3cf-4b24-aeac-a200ff99c9e7,ENJOY 4.0,2026-12-08,,,,,,,,em_aberto,,Sumido; venceu em 08/12 sem renovar; rever se vira rematrícula
+af522176-78d7-4447-9a6b-3f1c9265e223,ENJOY 4.0,2026-12-08,,,,,,,,em_aberto,,Sumido; venceu em 08/12 sem renovar; rever se vira rematrícula
+01b5213a-da37-4035-b166-52eaf98b9713,ENJOY 4.0 LINK,2026-12-09,,,,,,,,em_aberto,,Esfriando; venceu em 09/12 sem renovar; rever se vira rematrícula
+9b741316-7e6e-4a69-ae98-fe01057c9fc4,ENJOY 4.0,2026-12-09,,,,,,,,em_aberto,,Sumido; venceu em 09/12 sem renovar; rever se vira rematrícula
+fc4de7de-9110-426a-a31a-6422b729725e,FIT HIDRO 3.0,2026-12-09,,,,,,,,em_aberto,,Sumido; venceu em 09/12 sem renovar; rever se vira rematrícula
+2d1dec9b-7043-4e71-85e3-4f2e7084bbbc,ENJOY 4.0,2026-12-11,,,,,,,,em_aberto,,Sumido; venceu em 11/12 sem renovar; rever se vira rematrícula
+a5559b36-ef58-44e5-8476-a0f65e901da7,ENJOY 4.0,2026-12-11,,,,,,,,em_aberto,,Sumido; venceu em 11/12 sem renovar; rever se vira rematrícula
+33a223d9-6d93-4b3d-b691-f4465b6b5171,FITONE PRIME DUPLO 3X - LINK,2026-12-12,,,,,,,,em_aberto,,Sumido; venceu em 12/12 sem renovar; rever se vira rematrícula
+3782bd2a-6a4a-4e7f-b948-4b6aa1ff2e9f,ENJOY 4.0,2026-12-12,,,,,,,,em_aberto,,Sumido; venceu em 12/12 sem renovar; rever se vira rematrícula
+3a5584d1-be30-40ed-9bcc-f15747963cf7,FIT ONE PRIME 3X 2.0,2026-12-12,,,,,,,,em_aberto,,Sênior 60+; venceu em 12/12 sem renovar; rever se vira rematrícula
+60fbf921-f8b8-4bd7-a9a3-feeca18a5cb7,FITONE PRIME DUPLO 3X,2026-12-12,,,,,,,,em_aberto,,Sumido; venceu em 12/12 sem renovar; rever se vira rematrícula
+6476823a-81aa-41e0-8941-924bdd9cc073,ENJOY 4.0 - Mensal,2026-12-12,,,,,,,,em_aberto,,Novo em risco; venceu em 12/12 sem renovar; rever se vira rematrícula
+f10f82ad-fbfb-43b2-97bf-f07a86d61c40,ENJOY 4.0,2026-12-12,,,,,,,,em_aberto,,Fiel; venceu em 12/12 sem renovar; rever se vira rematrícula
+fff49218-d89d-4bcd-9e02-64af4df88719,FIT ONE PRIME 3X 2.0 LINK,2026-12-12,,,,,,,,em_aberto,,Sumido; venceu em 12/12 sem renovar; rever se vira rematrícula
